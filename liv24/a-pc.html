@@ -18,6 +18,7 @@ body{margin:0;background:#fff}
 a{color:inherit;text-decoration:none}a:hover{color:#1A7F4B}
 button{font-family:inherit;cursor:pointer}
 @keyframes sdmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rv-track:hover{animation-play-state:paused}
 </style>
 </helmet>
 <div class="{{cornerCls}}" style="font-family:'Noto Sans KR',system-ui,sans-serif;color:#15181E;background:#fff;min-width:0">
@@ -341,19 +342,15 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </section>
 
-<!-- S11 리뷰 R1 → 슬라이드 -->
+<!-- S11 리뷰 R1 → 자동 무한 슬라이드 (마우스 올리면 멈춤) -->
 <section style="max-width:1280px;margin:0 auto;padding:110px 24px 0">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;gap:16px">
 <h2 style="margin:0;font-size:28px;font-weight:900">구매 후기</h2>
-<div style="display:flex;align-items:center;gap:8px">
-<span style="font-family:Poppins,sans-serif;font-size:13px;color:#6B7280;margin-right:4px"><b style="color:#15181E">{{rvNo}}</b> / {{rvTotal}}</span>
-<button onClick="{{rvPrev}}" aria-label="이전 후기" style="width:40px;height:40px;border-radius:50%;border:1px solid #D5DBE6;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15181E" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<button onClick="{{rvNext}}" aria-label="다음 후기" style="width:40px;height:40px;border-radius:50%;border:1px solid #D5DBE6;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15181E" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-</div>
+<a href="#" style="font-size:13px;color:#6B7280">More +</a>
 </div>
 <div style="overflow:hidden">
-<div style="display:flex;gap:20px;transition:transform .45s ease;transform:translateX({{rvX}})">
-<sc-for list="{{reviews}}" as="r" hint-placeholder-count="8">
+<div class="rv-track" style="display:flex;gap:20px;padding-right:20px;width:max-content;animation:sdmarq 45s linear infinite">
+<sc-for list="{{reviewsLoop}}" as="r" hint-placeholder-count="16">
 <div style="flex:0 0 240px;width:240px;border:1px solid #E3E7EE;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;box-sizing:border-box">
 <img src="{{r.img}}" alt="" style="aspect-ratio:1/1;width:100%;border-radius:10px;object-fit:cover;display:block">
 <span style="color:#F5A623;font-size:13px;letter-spacing:2px">★★★★★</span>
@@ -475,7 +472,7 @@ class Component extends DCLogic {
     const bestPool = [P[0], P[3], P[2], P[1], P[4]];
     const best = [0,1,2].map(k => ({ ...bestPool[(k + this.state.bt) % 5], no: k + 1 }));
     const cornerCls = (this.props.corner ?? '단정하게') === '둥글게' ? 'r-soft' : 'r-tight';
-    return {
+    const V = {
       cornerCls,
       cats: [{ n:'주방·생활', icon:'f/b-0b20ae62bd5820a41e34b7b02514a729.png' },{ n:'가전', icon:'f/b-0386fe05efdfb650af11b782d7bd629f.png' },{ n:'식품', icon:'f/b-c0ddf57b2cb5adae21c4edd35bb7133b.png' },{ n:'건강·헬스', icon:'f/b-69f331e9316c725f3af4914d4ac1e668.png' },{ n:'뷰티', icon:'f/b-96703e85462311507bca618213a9be11.png' },{ n:'디지털·IT', icon:'f/b-7d30f784f0e8698f8505f15af22110d2.png' },{ n:'침구', icon:'f/b-bf2834937d82e05e6bb048bcf1539f3b.png' },{ n:'기업선물', icon:'f/b-3b87c00a659d72f61f537a740ff33165.png' }],
       cur: SL[i], prevSlide: SL[(i + n - 1) % n], nextSlide: SL[(i + 1) % n], curNo: pad(i + 1), total: pad(n),
@@ -503,9 +500,9 @@ class Component extends DCLogic {
         { name:'Glasslock', logo:'f/b-26bb48d6f8b810c9c00e92e6c44f24a5.png', img:'f/b-efd9b5d6352113ced5c6f38996af48b5.jpg', items: [{ name:'글라스락 직사각 4종 세트', price:'17,100원', img:'f/b-c3cc469b14e43157dbab3f843351153a.png' },{ name:'글라스락 차곡10조', price:'33,700원', img:'f/b-7cfdee9271750dfa92c4e98a9426cede.png' },{ name:'글라스락 직사각 2조 1100ml', price:'12,000원', img:'f/b-5bcc48efb0c9db47e095a3b38c84e7bb.png' }] }
       ],
       reviews: [{ name:'[코멕스] 김치통 레드렘버 3종', img:'f/b-c77653c6c9a504e882b2dc8e7c107e9a.jpg', thumb:'f/b-c77653c6c9a504e882b2dc8e7c107e9a.jpg' },{ name:'[테팔] 블렌더', img:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg', thumb:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg' },{ name:'[코멕스] 써모포트 보온보냉병', img:'f/b-79feecb32fa07a68f65fa1b49f54008c.jpg', thumb:'f/b-79feecb32fa07a68f65fa1b49f54008c.jpg' },{ name:'[테팔] 스팀 다리미', img:'f/b-6e891a335a8f7573219b39aa7f8a3a55.jpg', thumb:'f/b-6e891a335a8f7573219b39aa7f8a3a55.jpg' },{ name:'키핏 진공밀폐용기 아마존세트 20p', img:'f/b-24db131ae61aca2c390420fe12534bb4.jpg', thumb:'f/b-24db131ae61aca2c390420fe12534bb4.jpg' },{ name:'[코멕스] 메트로 그란데 텀블러 1.2L', img:'f/b-4fc8491eb3ceb38323f1d7d8bdf449aa.jpg', thumb:'f/b-4fc8491eb3ceb38323f1d7d8bdf449aa.jpg' },{ name:'글라스락 직사각 4종 세트', img:'f/b-c3cc469b14e43157dbab3f843351153a.png', thumb:'f/b-c3cc469b14e43157dbab3f843351153a.png' },{ name:'[테팔] IH 일리셔스 냄비 2종', img:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg', thumb:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg' }],
-      rvNo: pad(this.state.rv + 1), rvTotal: '04', rvX: (-this.state.rv * 260) + 'px',
-      rvPrev: () => this.setState({ rv: (this.state.rv + 3) % 4 }), rvNext: () => this.setState({ rv: (this.state.rv + 1) % 4 }),
     };
+    V.reviewsLoop = V.reviews.concat(V.reviews);
+    return V;
   }
 }
 </script>
