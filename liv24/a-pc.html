@@ -628,25 +628,20 @@ class Component extends DCLogic {
     { tip:'리뷰를 누르면 상세 내용이 열려요', el:function(){ return q('div[role="button"][tabindex="0"]'); }, at:'tr' }
   ];
   var done = {};
-  try { done = JSON.parse(sessionStorage.getItem('lg-done') || '{}'); } catch(e) {}
-  var save = function(){ try { sessionStorage.setItem('lg-done', JSON.stringify(done)); } catch(e) {} };
   var layer, bar, cnt, off = false;
   function build(){
     layer = document.createElement('div'); layer.className = 'lg-layer'; document.body.appendChild(layer);
     P.forEach(function(p, k){
       var d = document.createElement('button'); d.type = 'button'; d.className = 'lg-dot'; d.setAttribute('aria-label', '클릭 포인트: ' + p.tip);
       d.innerHTML = '<i>!</i><b></b>'; d.querySelector('b').textContent = p.tip;
-      d.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); var t = p.el(); done[k] = 1; save(); if (t) t.click(); tick(); });
+      d.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); var t = p.el(); if (t) t.click(); tick(); });
       layer.appendChild(d); p.dot = d;
     });
     bar = document.createElement('div'); bar.className = 'lg-bar';
-    bar.innerHTML = '<i></i><span>눌러 볼 곳 <b class="lg-n"></b>개</span><button type="button">표시 끄기</button>';
+    bar.innerHTML = '<i></i><span>눌러 볼 곳 <b class="lg-n"></b>곳</span><button type="button">표시 끄기</button>';
     cnt = bar.querySelector('.lg-n');
     bar.querySelector('button').addEventListener('click', function(){ off = true; layer.remove(); bar.remove(); });
     document.body.appendChild(bar);
-    document.addEventListener('click', function(ev){
-      P.forEach(function(p, k){ var t = p.el(); if (t && t.contains(ev.target)) { done[k] = 1; save(); } });
-    }, true);
   }
   function tick(){
     if (off) return;
@@ -664,7 +659,6 @@ class Component extends DCLogic {
       d.style.top = (y + window.scrollY) + 'px';
     });
     cnt.textContent = left;
-    if (!left) { bar.querySelector('span').textContent = '모두 확인했어요'; }
   }
   function start(){
     if (!document.querySelector('button[aria-label="전체 카테고리"]')) return setTimeout(start, 300);
