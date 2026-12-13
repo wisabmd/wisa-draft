@@ -491,11 +491,11 @@ class Component extends DCLogic {
     const go = (k) => this.setState({ slide: (k + n) % n });
     const left = Math.max(0, this.end - this.state.now), pad = (v) => String(v).padStart(2, '0');
     const P = [
-      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-c77653c6c9a504e882b2dc8e7c107e9a.jpg' },
-      { seller:'KOMAX 공식스토어', name:'[코멕스] 메트로 그란데 텀블러 1.2L', rate:'42%', price:'19,000원', orig:'32,900원', img:'f/b-4fc8491eb3ceb38323f1d7d8bdf449aa.jpg' },
+      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
+      { seller:'KOMAX 공식스토어', name:'[코멕스] 메트로 그란데 텀블러 1.2L', rate:'42%', price:'19,000원', orig:'32,900원', img:'f/b-992a90ce0a1346c07305c26025522f10.jpg' },
       { seller:'KOMAX 공식스토어', name:'[코멕스] 써모포트 보온보냉병 1000ml', rate:'62%', price:'26,000원', orig:'69,000원', img:'f/b-79feecb32fa07a68f65fa1b49f54008c.jpg' },
-      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종 (양수20, 양수24)', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg' },
-      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c3cc469b14e43157dbab3f843351153a.png' }
+      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종 (양수20, 양수24)', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' },
+      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' }
     ];
     const hms = (ms) => { const t = Math.max(0, ms); return pad(Math.floor(t/86400000)) + '일 ' + pad(Math.floor(t/3600000)%24) + ':' + pad(Math.floor(t/60000)%60) + ':' + pad(Math.floor(t/1000)%60); };
     const offs = [0, -20*3600000, -44*3600000, 9*3600000, -60*3600000], span = 7*86400000;
