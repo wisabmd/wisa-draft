@@ -274,11 +274,11 @@ button{font-family:inherit;cursor:pointer}
 </sc-for>
 </div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:32px;align-items:start">
-<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:32px;align-items:stretch">
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;height:100%">
 <sc-for list="{{rank}}" as="r" hint-placeholder-count="5">
-<sc-if value="{{r.top}}" hint-placeholder-val="{{ false }}"><li style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:10px;font-size:15px;background:#155A38;color:#fff;font-weight:700"><b style="font-family:Poppins,sans-serif;width:22px">{{r.no}}</b><span>{{r.name}}</span></li></sc-if>
-<sc-if value="{{r.rest}}" hint-placeholder-val="{{ true }}"><li style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:10px;font-size:15px;color:#374151;background:#fff"><b style="font-family:Poppins,sans-serif;width:22px">{{r.no}}</b><span>{{r.name}}</span></li></sc-if>
+<sc-if value="{{r.top}}" hint-placeholder-val="{{ false }}"><li style="flex:1;display:flex;gap:12px;align-items:center;padding:0 18px;border-radius:12px;font-size:15px;background:#155A38;color:#fff;font-weight:700"><b style="font-family:Poppins,sans-serif;width:22px">{{r.no}}</b><span>{{r.name}}</span></li></sc-if>
+<sc-if value="{{r.rest}}" hint-placeholder-val="{{ true }}"><li style="flex:1;display:flex;gap:12px;align-items:center;padding:0 18px;border-radius:12px;font-size:15px;color:#374151;background:#fff"><b style="font-family:Poppins,sans-serif;width:22px">{{r.no}}</b><span>{{r.name}}</span></li></sc-if>
 </sc-for>
 </ol>
 <div style="grid-column:span 2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px;align-content:start">
