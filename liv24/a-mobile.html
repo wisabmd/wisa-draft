@@ -400,6 +400,21 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{cpOn}}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-modal="true" aria-labelledby="cp-msg" style="position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px">
+<div onClick="{{cpClose}}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.5)"></div>
+<div style="position:relative;width:320px;max-width:100%;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(10,20,15,.25);overflow:hidden;text-align:center">
+<div style="padding:30px 24px 22px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:#EAF3EE;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#155A38" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></span>
+<p id="cp-msg" style="margin:0;font-size:16px;line-height:1.6;color:#15181E;word-break:keep-all"><b>{{cpName}} {{cpAmt}}</b>{{cpJosa}} 다운로드 되었습니다.<br><span style="color:#4B5563">쿠폰함으로 이동 할까요?</span></p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #EEF1F6">
+<button onClick="{{cpClose}}" style="height:54px;border:0;background:#fff;font-size:15px;font-weight:700;color:#4B5563;cursor:pointer">계속 쇼핑하기</button>
+<button onClick="{{cpGo}}" style="height:54px;border:0;background:#155A38;font-size:15px;font-weight:700;color:#fff;cursor:pointer">쿠폰함 가기</button>
+</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{qOn}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-labelledby="qt-title" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:0;align-items:flex-end">
 <div onClick="{{closeQ}}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.5)"></div>
@@ -457,7 +472,7 @@ button{font-family:inherit;cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"corner":{"editor":"enum","options":["단정하게","둥글게"],"default":"단정하게"},"$preview":{"width":390,"height":7600}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, vote: 0, pop: 0, q: 0, qk: 1 }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
+  constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, vote: 0, pop: 0, q: 0, qk: 1, cp: '' }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
   componentDidMount(){ this.k = 0; this.t = setInterval(() => { const n = { now: Date.now() }; this.setState(n); this.vplay(); }, 1000); this.vplay(); }
   vplay(){ document.querySelectorAll('video[data-hero]').forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }
   componentWillUnmount(){ clearInterval(this.t); }
@@ -535,9 +550,15 @@ class Component extends DCLogic {
     const bestPool = [P[0], P[3], P[2], P[1], P[4]];
     const best = [0,1,2].map(k => ({ ...bestPool[(k + this.state.bt) % 5], no: k + 1 }));
     const cornerCls = (this.props.corner ?? '단정하게') === '둥글게' ? 'r-soft' : 'r-tight';
+    const CPS = [
+        { id:'a', josa:'이', img:'f/b-cc5c878bf882a7bc2ee39687d1063565.png', amt:'5,000원', name:'임직원 웰컴 쿠폰', cond:'3만원 이상 구매 시 · [사용 기한]' },
+        { id:'b', josa:'가', img:'f/b-3d75d1a0497ffdfcdcde7096d85085cd.png', amt:'10%', name:'주방·생활 카테고리 쿠폰', cond:'최대 10,000원 할인 · [사용 기한]' },
+        { id:'c', josa:'이', img:'f/b-5eefe18e63ea50133866a1380f956c04.png', amt:'무료배송', name:'주말 배송비 쿠폰', cond:'금~일 주문 시 · [사용 기한]' }
+      ];
     const V = {
       quickOn: this.state.qk === 1, quickOff: this.state.qk !== 1, closeQuick: () => this.setState({ qk: 0 }), openQuick: () => this.setState({ qk: 1 }),
       popOn: this.state.pop > 0, popForm: this.state.pop === 1, popDone: this.state.pop === 2,
+      cpOn: !!this.state.cp, cpName: (CPS.find(c => c.id === this.state.cp) || {}).name, cpAmt: (CPS.find(c => c.id === this.state.cp) || {}).amt, cpJosa: (CPS.find(c => c.id === this.state.cp) || {}).josa, cpClose: () => this.setState({ cp: '' }), cpGo: () => this.setState({ cp: '' }),
       qOn: this.state.q > 0, qForm: this.state.q === 1, qDone: this.state.q === 2, openQ: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ q: 1 }); }, closeQ: () => this.setState({ q: 0 }), sendQ: () => this.setState({ q: 2 }),
       goDay: (e) => this.goTo(e, 'sd-day'), goPick: (e) => this.goTo(e, 'sd-pick'), goOnly: (e) => this.goTo(e, 'sd-only'), goPartner: (e) => this.goTo(e, 'sd-partner'), goCorp: (e) => this.goTo(e, 'sd-partner'),
       menuDay: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-day'); }, menuPick: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-pick'); }, menuOnly: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-only'); }, menuPartner: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-partner'); }, menuCorp: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-partner'); }, menuQuote: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ menu: false, q: 1 }); },
@@ -552,11 +573,7 @@ class Component extends DCLogic {
       menuOpen: this.state.menu, toggleMenu: () => this.setState({ menu: !this.state.menu }), closeMenu: () => this.setState({ menu: false }), openMenu: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ menu: true }); },
       drawerX: this.state.menu ? '0' : '-105%', dimOpacity: this.state.menu ? '1' : '0', dimEvents: this.state.menu ? 'auto' : 'none',
       megaList: MEGA.map((g, k) => ({ ...g, soon: g.s > 1, soonLabel: g.s + '단계 오픈 예정', open: this.state.open === k, rot: this.state.open === k ? '180deg' : '0deg', toggle: () => this.setState({ open: this.state.open === k ? -1 : k }) })),
-      coupons: [
-        { id:'a', img:'f/b-cc5c878bf882a7bc2ee39687d1063565.png', amt:'5,000원', name:'임직원 웰컴 쿠폰', cond:'3만원 이상 구매 시 · [사용 기한]' },
-        { id:'b', img:'f/b-3d75d1a0497ffdfcdcde7096d85085cd.png', amt:'10%', name:'주방·생활 카테고리 쿠폰', cond:'최대 10,000원 할인 · [사용 기한]' },
-        { id:'c', img:'f/b-5eefe18e63ea50133866a1380f956c04.png', amt:'무료배송', name:'주말 배송비 쿠폰', cond:'금~일 주문 시 · [사용 기한]' }
-      ].map(c => ({ ...c, got: !!this.state.got[c.id], todo: !this.state.got[c.id], take: () => this.setState({ got: { ...this.state.got, [c.id]: true } }) })),
+      coupons: CPS.map(c => ({ ...c, got: !!this.state.got[c.id], todo: !this.state.got[c.id], take: () => this.setState({ got: { ...this.state.got, [c.id]: true }, cp: c.id }) })),
       deal, best, btabs, only: [
         { seller:'쿡라이트', name:'쿡라이트 스텐 멀티터너', rate:'66%', price:'6,500원', orig:'19,000원', img:'f/b-902b8bf54191d07f613c3cb46aa9d784.png' },
         { seller:'글라스락 공식스토어', name:'글라스락 직사각 2조 715ml', rate:'28%', price:'10,000원', orig:'13,800원', img:'f/b-cf1701b09b20f831b416ed9177a53b04.png' },
