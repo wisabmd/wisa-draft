@@ -617,6 +617,8 @@ class Component extends DCLogic {
   var q = function(s, r){ return (r || document).querySelector(s); };
   var byText = function(sel, t){ return Array.prototype.find.call(document.querySelectorAll(sel), function(e){ return e.textContent.trim() === t; }); };
   var sectionOf = function(t){ var h = Array.prototype.find.call(document.querySelectorAll('h2,a,b,span'), function(e){ return e.textContent.trim() === t; }); return h && h.closest('section'); };
+  var cta = function(alt){ var img = q('img[alt="' + alt + '"]'); var a = img && img.closest('a'); if (!a) return null;
+    var c = Array.prototype.filter.call(a.querySelectorAll('span'), function(e){ return !e.querySelector('span') && /문의/.test(e.textContent); }); return c[c.length - 1] || a; };
   var P = [
     { tip:'전체 카테고리가 열려요 · 카테고리를 누르면 하위 메뉴가 펼쳐져요', el:function(){ return q('button[aria-label="전체 카테고리"]'); }, at:'tr' },
     { tip:'배너를 넘겨 보세요', el:function(){ return q('button[aria-label="다음 슬라이드"]'); }, at:'tl' },
@@ -625,6 +627,8 @@ class Component extends DCLogic {
     { tip:'쿠폰을 받아 보세요', el:function(){ return q('button[aria-label$=" 받기"]'); }, at:'tr' },
     { tip:'탭을 누르면 선물 상품이 바뀌어요', el:function(){ var b = Array.prototype.filter.call(document.querySelectorAll('button[data-round]'), function(e){ return e.offsetParent; }); return b[1]; }, at:'tr' },
     { tip:'카테고리별 BEST 순위가 바뀌어요', el:function(){ var b = document.querySelectorAll('button[role="tab"]'); return b[1]; }, at:'tr' },
+    { tip:'입점문의 팝업이 열려요', el:function(){ return cta('입점 브랜드 상품과 선물 세트'); }, at:'tr' },
+    { tip:'대량견적 문의 팝업이 열려요', el:function(){ return cta('단체 선물 세트와 견적서'); }, at:'tr' },
     { tip:'리뷰를 누르면 상세 내용이 열려요', el:function(){ return q('div[role="button"][tabindex="0"]'); }, at:'tr' }
   ];
   var done = {};
