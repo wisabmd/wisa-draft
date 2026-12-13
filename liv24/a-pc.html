@@ -240,7 +240,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px">
 <sc-for list="{{gift}}" as="p" hint-placeholder-count="4">
 <a href="Detail.dc.html" style="display:flex;flex-direction:column;gap:10px;min-width:0">
-<span style="aspect-ratio:4/3;background:#F1EEE8;border-radius:16px;overflow:hidden;display:block"><img src="{{p.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+<span style="aspect-ratio:1/1;background:#F2F2F2;border-radius:16px;overflow:hidden;display:block"><img src="{{p.img}}" alt="{{p.name}}" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></span>
 <span style="font-size:12px;color:#6B7280">{{p.seller}}</span>
 <span style="font-size:15px;line-height:1.4">{{p.name}}</span>
 <span style="display:flex;gap:6px;align-items:baseline;flex-wrap:wrap"><b style="color:#E5402B;font-size:17px">{{p.rate}}</b><b style="font-size:17px">{{p.price}}</b><s style="color:#9AA3B2;font-size:12px">{{p.orig}}</s></span><span style="font-size:12px;color:#155A38">대량 견적 가능</span>
@@ -256,9 +256,9 @@ button{font-family:inherit;cursor:pointer}
 <a href="#" style="font-size:13px;color:#6B7280">More +</a>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px">
-<a href="#" style="display:flex;flex-direction:column;gap:12px"><img src="f/b-87900579d15cf3b675beda18327d0681.jpg" alt="" style="aspect-ratio:4/3;width:100%;border-radius:16px;object-fit:cover;display:block"><b style="font-size:18px">주방을 바꾸는 첫 냄비</b><span style="font-size:14px;color:#6B7280">입점 브랜드 쿡웨어 기획전</span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:12px"><img src="f/b-29cc775bc4a79694d7cbb98951fdb159.jpg" alt="" style="aspect-ratio:4/3;width:100%;border-radius:16px;object-fit:cover;display:block"><b style="font-size:18px">계절가전 미리 준비</b><span style="font-size:14px;color:#6B7280">시즌 전 회원 특가</span></a>
-<a href="#" style="display:flex;flex-direction:column;gap:12px"><img src="f/b-0b4f0bc2d3ce8ae9242f2d51989aecfe.jpg" alt="" style="aspect-ratio:4/3;width:100%;border-radius:16px;object-fit:cover;display:block"><b style="font-size:18px">매일 들고 다니는 텀블러</b><span style="font-size:14px;color:#6B7280">보온·보냉 회원 특가</span></a>
+<a href="#" style="display:flex;flex-direction:column;gap:12px"><img src="f/b-cf26b7c4e2eee9952ee12cb487345813.jpg" alt="주방 쿡웨어" style="aspect-ratio:4/3;width:100%;border-radius:16px;object-fit:cover;display:block"><b style="font-size:18px">주방을 바꾸는 첫 냄비</b><span style="font-size:14px;color:#6B7280">입점 브랜드 쿡웨어 기획전</span></a>
+<a href="#" style="display:flex;flex-direction:column;gap:12px"><img src="f/b-3d055dd3c63486d628488f0c8a94d479.jpg" alt="계절가전" style="aspect-ratio:4/3;width:100%;border-radius:16px;object-fit:cover;display:block"><b style="font-size:18px">계절가전 미리 준비</b><span style="font-size:14px;color:#6B7280">시즌 전 회원 특가</span></a>
+<a href="#" style="display:flex;flex-direction:column;gap:12px"><img src="f/b-b68410c7445d5deb046da329516d6424.jpg" alt="텀블러" style="aspect-ratio:4/3;width:100%;border-radius:16px;object-fit:cover;display:block"><b style="font-size:18px">매일 들고 다니는 텀블러</b><span style="font-size:14px;color:#6B7280">보온·보냉 회원 특가</span></a>
 </div>
 </section>
 
@@ -461,10 +461,10 @@ class Component extends DCLogic {
     const tiers = labels.map((l, i) => ({ label: l, pick: () => this.setState({ tier: i }), on: this.state.tier === i, off: this.state.tier !== i }));
     const g = labels[this.state.tier];
     const gift = [
-      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c3cc469b14e43157dbab3f843351153a.png' },
-      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-c77653c6c9a504e882b2dc8e7c107e9a.jpg' },
-      { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-24db131ae61aca2c390420fe12534bb4.jpg' },
-      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg' }
+      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-267bc9aa728ab34fd5f7665ea7e24e06.jpg' },
+      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-1ea87396907c395964491c3ea404c9eb.jpg' },
+      { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-2da02b4360e4ed360f7f1318ef08cc4e.jpg' },
+      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-84a5cdc37c9c77550f2eff2bce423585.jpg' }
     ];
     const rnames = ['[코멕스] 김치통 레드렘버 3종','[테팔] IH 일리셔스 냄비 2종','[코멕스] 써모포트 보온보냉병','[코멕스] 메트로 그란데 텀블러','글라스락 직사각 4종 세트','[테팔] 레디 고 헤어케어 세트','키핏 진공밀폐용기 아마존세트 20p','글라스락 차곡10조','쿡라이트 스텐 멀티터너','글라스락 직사각 2조 1100ml'];
     const rk = rnames.slice(this.state.bt).concat(rnames.slice(0, this.state.bt)).slice(0, 5);
