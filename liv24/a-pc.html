@@ -50,11 +50,11 @@ button{font-family:inherit;cursor:pointer}
 </nav>
 <div style="background:#F4F6FA;border-top:1px solid #E3E7EE">
 <div style="max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;font-size:13px">
-<a href="#" style="font-family:Poppins,sans-serif;font-weight:700;color:#E5402B">lioob DAY</a>
-<a href="#" style="font-family:Poppins,sans-serif;font-weight:700">lioob ONLY</a>
-<a href="#" style="font-family:Poppins,sans-serif;font-weight:700">lioob DEAL</a>
-<a href="#" style="font-family:Poppins,sans-serif;font-weight:700">lioob PICK</a>
-<a href="#" style="font-weight:700;color:#155A38">공동구매 <span style="font-size:11px;color:#6B7280;font-weight:500">기업회원</span></a>
+<a href="#" onClick="{{goDay}}" style="font-family:Poppins,sans-serif;font-weight:700;color:#E5402B">lioob DAY</a>
+<a href="#" onClick="{{goPick}}" style="font-family:Poppins,sans-serif;font-weight:700">lioob PICK</a>
+<a href="#" onClick="{{goOnly}}" style="font-family:Poppins,sans-serif;font-weight:700">lioob ONLY</a>
+<a href="#" onClick="{{goPartner}}" style="font-weight:700;color:#155A38">입점문의</a>
+<a href="#" onClick="{{goCorp}}" style="font-weight:700;color:#155A38">기업회원</a>
 </div>
 </div>
 </header>
@@ -153,7 +153,7 @@ button{font-family:inherit;cursor:pointer}
 </section>
 
 <!-- S4 lioob DAY 타임세일 → 상품별 타임라인(T2) -->
-<section style="max-width:1280px;margin:0 auto;padding:110px 24px 0">
+<section id="sd-day" style="max-width:1280px;margin:0 auto;padding:110px 24px 0">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px">
 <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:Poppins,sans-serif;font-weight:800;font-size:30px;color:#E5402B;line-height:1">lioob DAY</span><span style="font-size:15px;color:#4B5563">한 달에 한 번, 가격을 뒤집는 날</span></div>
@@ -236,7 +236,7 @@ button{font-family:inherit;cursor:pointer}
 </section>
 
 <!-- S7 lioob PICK B3 -->
-<section style="max-width:1280px;margin:0 auto;padding:110px 24px 0">
+<section id="sd-pick" style="max-width:1280px;margin:0 auto;padding:110px 24px 0">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;gap:16px;flex-wrap:wrap">
 <h2 style="margin:0;font-family:Poppins,sans-serif;font-size:30px;font-weight:800">lioob PICK <span style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:500;color:#6B7280">MD가 고른 이번 주 추천</span></h2>
 <a href="#" style="font-size:13px;color:#6B7280">More +</a>
@@ -310,7 +310,7 @@ button{font-family:inherit;cursor:pointer}
 </section>
 
 <!-- S10 lioob ONLY P1 -->
-<section style="max-width:1280px;margin:0 auto;padding:110px 24px 0">
+<section id="sd-only" style="max-width:1280px;margin:0 auto;padding:110px 24px 0">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;gap:16px;flex-wrap:wrap">
 <h2 style="margin:0;font-family:Poppins,sans-serif;font-size:30px;font-weight:800">lioob ONLY <span style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:500;color:#6B7280">lioob 회원만 살 수 있는 단독 상품</span></h2>
 <a href="#" style="font-size:13px;color:#6B7280">More +</a>
@@ -349,7 +349,7 @@ button{font-family:inherit;cursor:pointer}
 </section>
 
 <!-- S11-1 입점 문의 · 단체 견적 배너 -->
-<section style="max-width:1280px;margin:0 auto;padding:110px 24px 120px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
+<section id="sd-partner" style="max-width:1280px;margin:0 auto;padding:110px 24px 120px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
 <a href="#" onClick="{{openPop}}" style="position:relative;display:block;height:100%;min-height:240px;border-radius:12px;overflow:hidden;background:#D9D6CF"><img src="f/b-d7ef47fd52f6768c10df1fb83d919f88.jpg" alt="입점 브랜드 상품과 선물 세트" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 70%;display:block"><span style="position:absolute;left:36px;top:0;bottom:0;width:210px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:#111"><span style="font-family:Poppins,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#155A38">PARTNER</span><b style="font-size:24px;line-height:1.35;font-weight:900">lioob에 브랜드를<br>입점하세요</b><span style="font-size:13px;line-height:1.6;color:#555">상품 등록부터 배송·CS까지<br>파트너센터에서 직접 관리합니다.</span><span style="margin-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 16px;border-radius:18px;background:#155A38;color:#fff;font-size:13px;font-weight:700">입점 문의<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></span></a>
 <a href="#" style="position:relative;display:block;height:100%;min-height:240px;border-radius:12px;overflow:hidden;background:#D9D6CF"><img src="f/b-ec05de7d8c88e6c4043863f06c22e3a4.jpg" alt="단체 선물 세트와 견적서" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 70%;display:block"><span style="position:absolute;left:36px;top:0;bottom:0;width:210px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:#111"><span style="font-family:Poppins,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#155A38">CORPORATE GIFT</span><b style="font-size:24px;line-height:1.35;font-weight:900">명절·기념일<br>단체 선물</b><span style="font-size:13px;line-height:1.6;color:#555">수량·예산만 알려주세요.<br>견적부터 배송까지 한 번에.</span><span style="margin-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 16px;border-radius:18px;background:#155A38;color:#fff;font-size:13px;font-weight:700">단체 견적 문의<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></span></a>
 </section>
@@ -433,6 +433,7 @@ class Component extends DCLogic {
   constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, pop: 0, qk: 1 }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
   componentDidMount(){ this.t = setInterval(() => { const n = { now: Date.now() }; if (this.state.playing && Math.floor(Date.now()/1000) % 5 === 0) n.slide = (this.state.slide + 1) % 3; this.setState(n); }, 1000); }
   componentWillUnmount(){ clearInterval(this.t); }
+  goTo(e, id) { if (e && e.preventDefault) e.preventDefault(); const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + window.scrollY + 70; window.scrollTo({ top: y, behavior: 'smooth' }); }
   renderVals() {
     const SL = [
       { img:'f/b-d2b38baab264f7c4297968a10a9922bc.jpg', pos:'90% 50%', side:'60% 50%', ov:'linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 72%)', ink:'#15181E', ey:'#155A38', ts:'none', don:'#155A38', doff:'rgba(21,90,56,.3)', eyebrow:'PRICE FLIPPED. LIFE UPGRADED.', title:'그 가격이 당연하다는\n생각을 뒤집습니다.', sub:'매일 쓰는 물건을 더 부담 없는 가격에.', cta:'이달의 특가 보기' },
@@ -488,6 +489,7 @@ class Component extends DCLogic {
     const V = {
       quickOn: this.state.qk === 1, quickOff: this.state.qk !== 1, closeQuick: () => this.setState({ qk: 0 }), openQuick: () => this.setState({ qk: 1 }),
       popOn: this.state.pop > 0, popForm: this.state.pop === 1, popDone: this.state.pop === 2,
+      goDay: (e) => this.goTo(e, 'sd-day'), goPick: (e) => this.goTo(e, 'sd-pick'), goOnly: (e) => this.goTo(e, 'sd-only'), goPartner: (e) => this.goTo(e, 'sd-partner'), goCorp: (e) => this.goTo(e, 'sd-partner'),
       openPop: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ pop: 1 }); }, closePop: () => this.setState({ pop: 0 }), sendPop: () => this.setState({ pop: 2 }),
       cornerCls,
       cats: [{ n:'주방·생활', icon:'f/b-0b20ae62bd5820a41e34b7b02514a729.png' },{ n:'가전', icon:'f/b-0386fe05efdfb650af11b782d7bd629f.png' },{ n:'식품', icon:'f/b-c0ddf57b2cb5adae21c4edd35bb7133b.png' },{ n:'건강·헬스', icon:'f/b-69f331e9316c725f3af4914d4ac1e668.png' },{ n:'뷰티', icon:'f/b-96703e85462311507bca618213a9be11.png' },{ n:'디지털·IT', icon:'f/b-7d30f784f0e8698f8505f15af22110d2.png' },{ n:'침구', icon:'f/b-bf2834937d82e05e6bb048bcf1539f3b.png' },{ n:'기업선물', icon:'f/b-3b87c00a659d72f61f537a740ff33165.png' }],
