@@ -70,8 +70,8 @@ button{font-family:inherit;cursor:pointer}
 <b style="font-size:15px;color:#155A38">로그인하고 회원가를 확인하세요</b>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><a href="#" style="height:44px;border-radius:10px;background:#155A38;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">로그인</a><a href="#" style="height:44px;border-radius:10px;border:1px solid #155A38;color:#155A38;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;background:#fff">회원가입</a></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#E3E7EE;border-bottom:1px solid #E3E7EE">
-<a href="#" onClick="{{menuDay}}" style="background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#E5402B">lioob DAY</a><a href="#" onClick="{{menuPick}}" style="background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob PICK</a><a href="#" onClick="{{menuOnly}}" style="background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob ONLY</a>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#E3E7EE;border-bottom:1px solid #E3E7EE">
+<a href="#" onClick="{{menuDay}}" style="grid-column:span 2;background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#E5402B">lioob DAY</a><a href="#" onClick="{{menuPick}}" style="grid-column:span 2;background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob PICK</a><a href="#" onClick="{{menuOnly}}" style="grid-column:span 2;background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob ONLY</a><a href="#" onClick="{{menuQuote}}" style="grid-column:span 3;background:#fff;padding:14px 0;text-align:center;font-weight:700;font-size:14px;color:#155A38">대량견적 문의</a><a href="#" onClick="{{menuPartner}}" style="grid-column:span 3;background:#fff;padding:14px 0;text-align:center;font-weight:700;font-size:14px;color:#155A38">입점문의</a>
 </div>
 <nav style="display:flex;flex-direction:column">
 <sc-for list="{{megaList}}" as="g" hint-placeholder-count="8">
@@ -84,8 +84,6 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 </div>
 </sc-for>
-<a href="#" onClick="{{menuPartner}}" style="height:52px;padding:0 20px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#155A38;border-bottom:1px solid #EEF1F6">입점문의</a>
-<a href="#" onClick="{{menuQuote}}" style="height:52px;padding:0 20px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#155A38;border-bottom:1px solid #EEF1F6">대량견적 문의</a>
 </nav>
 <div style="margin-top:auto;padding:20px;font-size:13px;color:#4B5563;display:flex;flex-direction:column;gap:4px;border-top:1px solid #E3E7EE"><b style="color:#15181E">고객센터 02-853-0863</b><span>월-금 09:00~17:00 · 점심 12:00~13:00</span></div>
 </aside>
@@ -515,10 +513,7 @@ class Component extends DCLogic {
         { t:'뷰티·퍼스널케어', s:1, items:['스킨케어','헤어','바디','면도·구강','이미용기기'] },
         { t:'디지털·IT', s:1, items:['이어폰','충전기','스마트기기','PC용품','모바일'] },
         { t:'침구·인테리어', s:1, items:['침구','홈데코','조명','가구','인테리어 소품'] },
-        { t:'기업선물', s:1, items:['3만원 이하','5만원 이하','10만원 이하','20만원 이하','20만원 이상'] },
-        { t:'브랜드관', s:3, items:['KOMAX','테팔','글라스락','에어메이드','파세코','알레르망'] },
-        { t:'여행·문화', s:4, items:['숙박','여행','영화','공연','도서','레저이용권'] },
-        { t:'교육·자기계발', s:4, items:['도서','온라인교육','자격증','어학','직무교육'] }
+        { t:'기업선물', s:1, items:['3만원 이하','5만원 이하','10만원 이하','20만원 이하','20만원 이상'] }
       ];
     const n = SL.length, i = this.state.slide;
     const go = (k) => { this.k = 0; this.setState({ slide: (k + n) % n }); };
@@ -552,7 +547,7 @@ class Component extends DCLogic {
         { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' }
       ],
       [
-        { seller:'테팔 공식스토어', name:'[테팔] 블렌더', rate:'40%', price:'59,000원', orig:'99,000원', img:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 블렌더', rate:'40%', price:'59,000원', orig:'99,000원', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg' },
         { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' },
         { seller:'글라스락 공식스토어', name:'글라스락 직사각·차곡 선물세트', rate:'38%', price:'79,000원', orig:'128,000원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
         { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통·보온병 선물세트', rate:'35%', price:'89,000원', orig:'137,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' }
@@ -565,7 +560,7 @@ class Component extends DCLogic {
       ],
       [
         { seller:'KOMAX 공식스토어', name:'[코멕스] 홈키친 풀세트', rate:'38%', price:'219,000원', orig:'353,000원', img:'f/b-day-thermos-komax3.jpg' },
-        { seller:'테팔 공식스토어', name:'[테팔] 주방가전 프리미엄 세트', rate:'40%', price:'239,000원', orig:'398,000원', img:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 주방가전 프리미엄 세트', rate:'40%', price:'239,000원', orig:'398,000원', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg' },
         { seller:'글라스락 공식스토어', name:'글라스락 프리미엄 혼수세트', rate:'45%', price:'259,000원', orig:'471,000원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
         { seller:'테팔 공식스토어', name:'[테팔] 냄비·블렌더·헤어케어 세트', rate:'44%', price:'289,000원', orig:'516,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' }
       ]
@@ -607,7 +602,7 @@ class Component extends DCLogic {
       ], tiers, gift, rank,
       brands: [
         { name:'KOMAX', logo:'f/b-a2a5bd7459415cd534fc7d60b035c991.png', img:'f/b-cd995e5b6adf6f48918b93cdadbc6a9d.jpg', items: [{ name:'[코멕스] 김치통 레드렘버 3종', price:'25,000원', img:'f/b-c77653c6c9a504e882b2dc8e7c107e9a.jpg' },{ name:'[코멕스] 메트로 그란데 텀블러 1.2L', price:'19,000원', img:'f/b-4fc8491eb3ceb38323f1d7d8bdf449aa.jpg' },{ name:'[코멕스] 써모포트 보온보냉병 1000ml', price:'26,000원', img:'f/b-79feecb32fa07a68f65fa1b49f54008c.jpg' }] },
-        { name:'Tefal', logo:'f/b-687a69502abe3bcff755a933a1e5c033.png', img:'f/b-52c9509775b8f95c498078944698ddca.jpg', items: [{ name:'[테팔] IH 일리셔스 냄비 2종', price:'69,000원', img:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg' },{ name:'[테팔] 레디 고 헤어케어 세트', price:'38,000원', img:'f/b-9bc5b22a6e956d62bd89bfb21025f9a6.png' },{ name:'[테팔] 블렌더', price:'59,000원', img:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg' }] },
+        { name:'Tefal', logo:'f/b-687a69502abe3bcff755a933a1e5c033.png', img:'f/b-52c9509775b8f95c498078944698ddca.jpg', items: [{ name:'[테팔] IH 일리셔스 냄비 2종', price:'69,000원', img:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg' },{ name:'[테팔] 레디 고 헤어케어 세트', price:'38,000원', img:'f/b-9bc5b22a6e956d62bd89bfb21025f9a6.png' },{ name:'[테팔] 블렌더', price:'59,000원', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg' }] },
         { name:'Glasslock', logo:'f/b-26bb48d6f8b810c9c00e92e6c44f24a5.png', img:'f/b-9dfc17697ad2fdbe80363a6482261f56.jpg', items: [{ name:'글라스락 직사각 4종 세트', price:'17,100원', img:'f/b-c3cc469b14e43157dbab3f843351153a.png' },{ name:'글라스락 차곡10조', price:'33,700원', img:'f/b-7cfdee9271750dfa92c4e98a9426cede.png' },{ name:'글라스락 직사각 2조 1100ml', price:'12,000원', img:'f/b-5bcc48efb0c9db47e095a3b38c84e7bb.png' }] }
       ],
       reviews: [{ name:'[코멕스] 김치통 레드렘버 3종', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg', thumb:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg', title:'김치 냄새가 하나도 안 새요', body:'김장 김치 옮겨 담았는데 냉장고 열어도 냄새가 전혀 안 나요. 세 가지 크기라 반찬 정리할 때도 쓰기 좋고, 빨간 뚜껑이 생각보다 예뻐서 만족합니다.', user:'김*진', date:'2026.12.08', tags:'#30대 #가족과살아요', up:12 },{ name:'[테팔] 블렌더', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg', thumb:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg', title:'작은데 힘이 좋아요', body:'아침마다 바나나 우유 갈아 먹는데 소음도 적고 금방 갈려요. 컵째로 들고 나갈 수 있어서 출근 준비 시간이 확 줄었어요.', user:'박*은', date:'2026.12.05', tags:'#20대 #혼자살아요', up:8 },{ name:'[코멕스] 써모포트 보온보냉병', img:'f/b-6b8725cab2502b6d252490ff4e3b494a.jpg', thumb:'f/b-6b8725cab2502b6d252490ff4e3b494a.jpg', title:'보온이 오래 가요', body:'아침에 넣은 보리차가 저녁까지 따뜻해요. 손잡이가 있어 들고 다니기 편하고 세척도 어렵지 않아요.', user:'이*호', date:'2026.12.02', tags:'#40대 #아이가있어요', up:15 },{ name:'[테팔] 레디 고 헤어케어 세트', img:'f/b-494cd6ead680a71cc5d707a5e8cca68b.jpg', thumb:'f/b-494cd6ead680a71cc5d707a5e8cca68b.jpg', title:'여행용으로 딱이에요', body:'드라이기랑 고데기가 한 세트라 출장 갈 때 챙기기 좋아요. 크기는 작아도 바람이 세서 금방 말라요.', user:'최*아', date:'2026.11.29', tags:'#30대 #출장이잦아요', up:6 },{ name:'키핏 진공밀폐용기 아마존세트 20p', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg', thumb:'f/b-f9bec590ff050a0765e409410e5415f2.jpg', title:'냉장고 정리가 끝났어요', body:'20개 구성이라 크기별로 다 있어요. 진공 버튼 누르면 꽉 닫혀서 국물 있는 반찬도 새지 않아요.', user:'정*민', date:'2026.11.25', tags:'#40대 #가족과살아요', up:21 },{ name:'[코멕스] 메트로 그란데 텀블러 1.2L', img:'f/b-992a90ce0a1346c07305c26025522f10.jpg', thumb:'f/b-992a90ce0a1346c07305c26025522f10.jpg', title:'하루 물 마시기 성공', body:'1.2L라 하루 물 양 채우기 좋아요. 얼음이 오후까지 남아 있고 빨대도 편해요. 색이 고급스러워서 회사에서도 칭찬 들었어요.', user:'한*수', date:'2026.11.21', tags:'#20대 #직장인', up:9 },{ name:'글라스락 직사각 4종 세트', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg', thumb:'f/b-c5107c9fde2a6827651acf201e1da885.jpg', title:'도시락용으로 샀어요', body:'유리라 전자레인지에 바로 데울 수 있어서 좋아요. 뚜껑이 단단하게 잠기고 겹쳐서 보관하기도 편합니다.', user:'윤*래', date:'2026.11.18', tags:'#30대 #둘이살아요', up:7 },{ name:'[테팔] IH 일리셔스 냄비 2종', img:'f/b-c635e34a5c2fecfe6b5c05dfdbe3bb2e.jpg', thumb:'f/b-c635e34a5c2fecfe6b5c05dfdbe3bb2e.jpg', title:'인덕션에서 잘 돼요', body:'바닥이 두꺼워서 열이 고르게 퍼져요. 찌개 끓일 때 눌어붙지 않고, 손잡이도 잘 안 뜨거워져서 안심하고 써요.', user:'오*경', date:'2026.11.14', tags:'#50대 #요리를좋아해요', up:11 }],

@@ -60,8 +60,8 @@ button{font-family:inherit;cursor:pointer}
 <b style="font-size:15px;color:#155A38">로그인하고 회원가를 확인하세요</b>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><a href="#" style="height:44px;border-radius:10px;background:#155A38;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">로그인</a><a href="#" style="height:44px;border-radius:10px;border:1px solid #155A38;color:#155A38;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;background:#fff">회원가입</a></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#E3E7EE;border-bottom:1px solid #E3E7EE">
-<a href="#" onClick="{{menuDay}}" style="background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#E5402B">lioob DAY</a><a href="#" onClick="{{menuPick}}" style="background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob PICK</a><a href="#" onClick="{{menuOnly}}" style="background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob ONLY</a>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#E3E7EE;border-bottom:1px solid #E3E7EE">
+<a href="#" onClick="{{menuDay}}" style="grid-column:span 2;background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#E5402B">lioob DAY</a><a href="#" onClick="{{menuPick}}" style="grid-column:span 2;background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob PICK</a><a href="#" onClick="{{menuOnly}}" style="grid-column:span 2;background:#fff;padding:14px 0;text-align:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px">lioob ONLY</a><a href="#" onClick="{{menuQuote}}" style="grid-column:span 3;background:#fff;padding:14px 0;text-align:center;font-weight:700;font-size:14px;color:#155A38">대량견적 문의</a><a href="#" onClick="{{menuPartner}}" style="grid-column:span 3;background:#fff;padding:14px 0;text-align:center;font-weight:700;font-size:14px;color:#155A38">입점문의</a>
 </div>
 <nav style="display:flex;flex-direction:column">
 <sc-for list="{{megaList}}" as="g" hint-placeholder-count="8">
@@ -74,8 +74,6 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 </div>
 </sc-for>
-<a href="#" onClick="{{menuPartner}}" style="height:52px;padding:0 20px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#155A38;border-bottom:1px solid #EEF1F6">입점문의</a>
-<a href="#" onClick="{{menuQuote}}" style="height:52px;padding:0 20px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#155A38;border-bottom:1px solid #EEF1F6">대량견적 문의</a>
 </nav>
 <div style="margin-top:auto;padding:20px;font-size:13px;color:#4B5563;display:flex;flex-direction:column;gap:4px;border-top:1px solid #E3E7EE"><b style="color:#15181E">고객센터 02-853-0863</b><span>월-금 09:00~17:00 · 점심 12:00~13:00</span></div>
 </aside>
@@ -101,24 +99,27 @@ button{font-family:inherit;cursor:pointer}
 
 <!-- 나의 복지 정보 -->
 <section aria-label="나의 복지 정보" style="padding:16px 16px 0">
-<div style="border:1px solid #E3E7EE;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#6B7280"><b style="color:#15181E">WISA</b> 임직원</span><b style="font-size:17px">홍길동님, 반가워요</b></div><a href="#" style="font-size:11px;color:#6B7280;border:1px solid #E3E7EE;border-radius:999px;padding:4px 10px;white-space:nowrap">로그아웃</a></div>
-<div style="background:#155A38;color:#fff;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
-<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#CFE3D6">사용 가능 복지포인트</span><span style="display:flex;align-items:center;gap:8px;perspective:200px"><b style="font-family:Poppins,sans-serif;font-size:24px;letter-spacing:-.5px">350,000<span style="font-size:15px;margin-left:3px">P</span></b><svg class="sd-coin" width="26" height="26" viewBox="0 0 34 34" aria-hidden="true" style="flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))"><defs><linearGradient id="sdcgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".55" stop-color="#F2C230"/><stop offset="1" stop-color="#C98F0E"/></linearGradient></defs><circle cx="17" cy="17" r="16" fill="url(#sdcgm)"/><circle cx="17" cy="17" r="12.5" fill="none" stroke="#B57F0A" stroke-width="1.4" opacity=".7"/><text x="17" y="22.5" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" font-weight="800" fill="#8A5E00">P</text></svg></span></span>
-<a href="#" style="background:#fff;color:#155A38;font-size:12px;font-weight:700;padding:9px 12px;border-radius:999px;white-space:nowrap">포인트 내역</a>
+<div style="background:#fff;border:1px solid #EEF1F6;border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(21,40,30,.06)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#EAF3EE;color:#155A38;font-size:11px;font-weight:700"><i style="width:5px;height:5px;border-radius:50%;background:#155A38;display:block"></i><u style="text-decoration-thickness:1.5px;text-underline-offset:3px">WISA</u> 임직원</span><a href="#" style="font-size:11px;color:#9AA3B2;white-space:nowrap">로그아웃</a></div>
+<b style="font-size:18px;font-weight:900;letter-spacing:-.3px;color:#15181E">홍길동님, 반가워요</b>
+<div style="position:relative;overflow:hidden;background:linear-gradient(135deg,#1A4D38 0%,#165C40 55%,#1B6B4A 100%);color:#fff;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(21,90,56,.18)">
+<div style="position:relative;padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;perspective:200px">
+<span aria-hidden="true" style="position:absolute;right:-70px;top:-60px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.06),rgba(255,255,255,0) 70%)"></span>
+<div style="position:relative;display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;font-weight:500;color:#CFE3D6">사용 가능 복지포인트</span><b style="font-family:Poppins,sans-serif;font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.15">350,000<span style="font-size:14px;margin-left:4px;font-weight:600">P</span></b></div>
+<svg class="sd-coin" width="30" height="30" viewBox="0 0 34 34" aria-hidden="true" style="position:relative;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))"><defs><linearGradient id="sdcgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".55" stop-color="#F2C230"/><stop offset="1" stop-color="#C98F0E"/></linearGradient></defs><circle cx="17" cy="17" r="16" fill="url(#sdcgm)"/><circle cx="17" cy="17" r="12.5" fill="none" stroke="#B57F0A" stroke-width="1.4" opacity=".7"/><text x="17" y="22.5" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" font-weight="800" fill="#8A5E00">P</text></svg>
 </div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border:1px solid #EEF1F6;border-radius:12px">
-<a href="#" style="padding:10px 2px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6B7280"><b style="font-size:16px;color:#15181E;font-family:Poppins,sans-serif">3</b>쿠폰</a>
-<a href="#" style="padding:10px 2px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6B7280;border-left:1px solid #EEF1F6;border-right:1px solid #EEF1F6"><b style="font-size:16px;color:#15181E;font-family:Poppins,sans-serif">2</b>장바구니</a>
-<a href="#" style="padding:10px 2px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6B7280"><b style="font-size:16px;color:#15181E;font-family:Poppins,sans-serif">1</b>배송중</a>
+<a href="#" style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;height:38px;padding:0 14px 0 16px;border-top:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.12);color:#fff;font-size:12px;font-weight:700"><span style="display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2C230" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"></path></svg>회원 등급 및 혜택</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#CFE3D6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 </div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<a href="#" style="height:42px;border-radius:10px;border:1px solid #155A38;color:#155A38;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#155A38" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"></path></svg>회원 등급 및 혜택</a>
-<div style="display:flex;flex-direction:column;border-top:1px solid #EEF1F6">
-<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:11px 2px;font-size:13px;color:#374151;border-bottom:1px solid #EEF1F6"><span>관심 상품</span><span style="display:flex;align-items:center;gap:4px"><b style="color:#15181E;min-width:12px;text-align:right;font-variant-numeric:tabular-nums">5</b>개<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
-<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:11px 2px;font-size:13px;color:#374151;border-bottom:1px solid #EEF1F6"><span>답변 대기 문의</span><span style="display:flex;align-items:center;gap:4px"><b style="color:#E5402B;min-width:12px;text-align:right;font-variant-numeric:tabular-nums">1</b>건<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:2px 0">
+<a href="#" style="padding:4px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#8A93A3"><b style="font-size:17px;color:#15181E;font-family:Poppins,sans-serif">3</b>쿠폰</a>
+<a href="#" style="padding:4px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#8A93A3;border-left:1px solid #EEF1F6;border-right:1px solid #EEF1F6"><b style="font-size:17px;color:#15181E;font-family:Poppins,sans-serif">2</b>장바구니</a>
+<a href="#" style="padding:4px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#8A93A3"><b style="font-size:17px;color:#15181E;font-family:Poppins,sans-serif">1</b>배송중</a>
 </div>
+<div style="display:flex;flex-direction:column">
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:9px 2px;font-size:13px;font-weight:700;color:#15181E;border-bottom:1px solid #EEF1F6"><span>관심 상품</span><span style="display:flex;align-items:center;gap:4px;font-weight:400;color:#9AA3B2"><b style="color:#15181E">5</b>개<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C3C9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:9px 2px;font-size:13px;font-weight:700;color:#15181E"><span>답변 대기 문의</span><span style="display:flex;align-items:center;gap:4px;font-weight:400;color:#9AA3B2"><b style="color:#15181E">1</b>건<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C3C9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
 </div>
+<a href="#" style="height:42px;border-radius:12px;background:#17533B;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(21,83,59,.18)">포인트 내역</a>
 </div>
 </section>
 
@@ -178,7 +179,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="position:relative;min-width:0">
 <img src="{{c.img}}" alt="{{c.amt}} {{c.name}} · {{c.cond}}" style="width:100%;height:auto;display:block;mix-blend-mode:multiply">
 <sc-if value="{{c.todo}}" hint-placeholder-val="{{ true }}"><button onClick="{{c.take}}" aria-label="{{c.name}} 받기" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border:0;background:transparent;cursor:pointer;border-radius:0 10px 10px 0"></button></sc-if>
-<sc-if value="{{c.got}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border-radius:0 10px 10px 0;background:rgba(255,255,255,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6B7280;font-size:11px;font-weight:700"><span style="width:28px;height:28px;border-radius:50%;background:#E3E7EE;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>받기 완료</div></sc-if>
+<sc-if value="{{c.got}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border-radius:0 10px 10px 0;background:#EBEFE9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6B7280;font-size:11px;font-weight:700"><span style="width:28px;height:28px;border-radius:50%;background:#E3E7EE;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>받기 완료</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -343,9 +344,9 @@ button{font-family:inherit;cursor:pointer}
 <div role="dialog" aria-modal="true" aria-labelledby="pt-title" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:0;align-items:flex-end">
 <div onClick="{{closePop}}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.5)"></div>
 <div style="position:relative;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 24px 60px rgba(10,20,15,.25)">
-<div style="position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #E3E7EE;z-index:1">
-<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#155A38">PARTNER</span><h3 id="pt-title" style="margin:4px 0 0;font-size:22px;font-weight:900">입점 문의</h3></div>
-<button onClick="{{closePop}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:#F4F6FA;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181E" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="position:sticky;top:0;background:#155A38;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;z-index:1">
+<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#9FD8B5">PARTNER</span><h3 id="pt-title" style="margin:4px 0 0;font-size:22px;font-weight:900;color:#fff">입점 문의</h3></div>
+<button onClick="{{closePop}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:rgba(255,255,255,.14);border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 <sc-if value="{{popForm}}" hint-placeholder-val="{{ true }}">
 <div style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px;font-size:14px">
@@ -403,9 +404,9 @@ button{font-family:inherit;cursor:pointer}
 <div role="dialog" aria-modal="true" aria-labelledby="qt-title" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:0;align-items:flex-end">
 <div onClick="{{closeQ}}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.5)"></div>
 <div style="position:relative;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 24px 60px rgba(10,20,15,.25)">
-<div style="position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #E3E7EE;z-index:1">
-<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#155A38">CORPORATE GIFT</span><h3 id="qt-title" style="margin:4px 0 0;font-size:22px;font-weight:900">대량견적 문의</h3></div>
-<button onClick="{{closeQ}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:#F4F6FA;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181E" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="position:sticky;top:0;background:#155A38;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;z-index:1">
+<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#9FD8B5">CORPORATE GIFT</span><h3 id="qt-title" style="margin:4px 0 0;font-size:22px;font-weight:900;color:#fff">대량견적 문의</h3></div>
+<button onClick="{{closeQ}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:rgba(255,255,255,.14);border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 <sc-if value="{{qForm}}" hint-placeholder-val="{{ true }}">
 <div style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px;font-size:14px">
@@ -475,13 +476,7 @@ class Component extends DCLogic {
         { t:'뷰티·퍼스널케어', s:1, items:['스킨케어','헤어','바디','면도·구강','이미용기기'] },
         { t:'디지털·IT', s:1, items:['이어폰','충전기','스마트기기','PC용품','모바일'] },
         { t:'침구·인테리어', s:1, items:['침구','홈데코','조명','가구','인테리어 소품'] },
-        { t:'기업선물', s:1, items:['3만원 이하','5만원 이하','10만원 이하','20만원 이하','20만원 이상'] },
-        { t:'패션·잡화', s:2, items:['의류','가방','지갑','신발','악세서리','우산'] },
-        { t:'유아·육아', s:2, items:['유아용품','완구','학습용품','출산·육아용품'] },
-        { t:'스포츠·레저', s:2, items:['캠핑','골프','등산','러닝','자전거','운동용품'] },
-        { t:'브랜드관', s:3, items:['KOMAX','테팔','글라스락','에어메이드','파세코','알레르망'] },
-        { t:'여행·문화', s:4, items:['숙박','여행','영화','공연','도서','레저이용권'] },
-        { t:'교육·자기계발', s:4, items:['도서','온라인교육','자격증','어학','직무교육'] }
+        { t:'기업선물', s:1, items:['3만원 이하','5만원 이하','10만원 이하','20만원 이하','20만원 이상'] }
       ];
     const n = SL.length, i = this.state.slide;
     const go = (k) => { this.k = 0; this.setState({ slide: (k + n) % n }); };
@@ -489,7 +484,7 @@ class Component extends DCLogic {
     const P = [
       { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
       { seller:'KOMAX 공식스토어', name:'[코멕스] 메트로 그란데 텀블러 1.2L', rate:'42%', price:'19,000원', orig:'32,900원', img:'f/b-day-tumbler-studio.jpg' },
-      { seller:'KOMAX 공식스토어', name:'[코멕스] 써모포트 보온보냉병 1000ml', rate:'62%', price:'26,000원', orig:'69,000원', img:'f/b-day-thermos-studio.jpg' },
+      { seller:'KOMAX 공식스토어', name:'[코멕스] 써모포트 보온보냉병 1000ml', rate:'62%', price:'26,000원', orig:'69,000원', img:'f/b-day-thermos-komax3.jpg' },
       { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종 (양수20, 양수24)', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' },
       { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' }
     ];
@@ -501,12 +496,39 @@ class Component extends DCLogic {
     const labels = ['3만원 이하','5만원 이하','10만원 이하','20만원 이하','20만원 이상'];
     const tiers = labels.map((l, i) => ({ label: l, pick: () => this.setState({ tier: i }), on: this.state.tier === i, off: this.state.tier !== i }));
     const g = labels[this.state.tier];
-    const gift = [
-      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
-      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
-      { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' },
-      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' }
+    const GIFT = [
+      [
+        { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 메트로 그란데 텀블러 1.2L', rate:'42%', price:'19,000원', orig:'32,900원', img:'f/b-day-tumbler-studio.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 써모포트 보온보냉병 1000ml', rate:'62%', price:'26,000원', orig:'69,000원', img:'f/b-day-thermos-komax3.jpg' }
+      ],
+      [
+        { seller:'글라스락 공식스토어', name:'글라스락 차곡10조', rate:'43%', price:'33,700원', orig:'59,000원', img:'f/b-7cfdee9271750dfa92c4e98a9426cede.png' },
+        { seller:'테팔 공식스토어', name:'[테팔] 레디 고 헤어케어 세트', rate:'62%', price:'38,000원', orig:'99,000원', img:'f/b-only-haircare-white.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 보온병·텀블러 선물세트', rate:'36%', price:'45,000원', orig:'70,000원', img:'f/b-day-thermos-komax3.jpg' },
+        { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' }
+      ],
+      [
+        { seller:'테팔 공식스토어', name:'[테팔] 블렌더', rate:'40%', price:'59,000원', orig:'99,000원', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' },
+        { seller:'글라스락 공식스토어', name:'글라스락 직사각·차곡 선물세트', rate:'38%', price:'79,000원', orig:'128,000원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통·보온병 선물세트', rate:'35%', price:'89,000원', orig:'137,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' }
+      ],
+      [
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 주방 선물세트 (김치통·보온병·텀블러)', rate:'40%', price:'119,000원', orig:'198,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 냄비 2종 + 블렌더 세트', rate:'45%', price:'128,000원', orig:'237,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 냄비 + 헤어케어 세트', rate:'42%', price:'149,000원', orig:'257,000원', img:'f/b-only-haircare-white.jpg' },
+        { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 패밀리세트 40p', rate:'30%', price:'158,000원', orig:'226,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' }
+      ],
+      [
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 홈키친 풀세트', rate:'38%', price:'219,000원', orig:'353,000원', img:'f/b-day-thermos-komax3.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 주방가전 프리미엄 세트', rate:'40%', price:'239,000원', orig:'398,000원', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg' },
+        { seller:'글라스락 공식스토어', name:'글라스락 프리미엄 혼수세트', rate:'45%', price:'259,000원', orig:'471,000원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 냄비·블렌더·헤어케어 세트', rate:'44%', price:'289,000원', orig:'516,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' }
+      ]
     ];
+    const gift = GIFT[this.state.tier] || GIFT[0];
     const rnames = ['[코멕스] 김치통 레드렘버 3종','[테팔] IH 일리셔스 냄비 2종','[코멕스] 써모포트 보온보냉병','[코멕스] 메트로 그란데 텀블러','글라스락 직사각 4종 세트','[테팔] 레디 고 헤어케어 세트','키핏 진공밀폐용기 아마존세트 20p','글라스락 차곡10조','쿡라이트 스텐 멀티터너','글라스락 직사각 2조 1100ml'];
     const rk = rnames.slice(this.state.bt).concat(rnames.slice(0, this.state.bt)).slice(0, 5);
     const rank = rk.map((n, i) => ({ no: i + 1, name: n, top: i === 0, rest: i !== 0 }));
@@ -542,8 +564,8 @@ class Component extends DCLogic {
         { seller:'테팔 공식스토어', name:'[테팔] 레디 고 헤어케어 세트', rate:'62%', price:'38,000원', orig:'99,000원', img:'f/b-only-haircare-white.jpg' }
       ], tiers, gift, rank,
       brands: [
-        { name:'KOMAX', logo:'f/b-a2a5bd7459415cd534fc7d60b035c991.png', img:'f/b-cd995e5b6adf6f48918b93cdadbc6a9d.jpg', items: [{ name:'[코멕스] 김치통 레드렘버 3종', price:'25,000원', img:'f/b-c77653c6c9a504e882b2dc8e7c107e9a.jpg' },{ name:'[코멕스] 메트로 그란데 텀블러 1.2L', price:'19,000원', img:'f/b-4fc8491eb3ceb38323f1d7d8bdf449aa.jpg' },{ name:'[코멕스] 써모포트 보온보냉병 1000ml', price:'26,000원', img:'f/b-79feecb32fa07a68f65fa1b49f54008c.jpg' }] },
-        { name:'Tefal', logo:'f/b-687a69502abe3bcff755a933a1e5c033.png', img:'f/b-52c9509775b8f95c498078944698ddca.jpg', items: [{ name:'[테팔] IH 일리셔스 냄비 2종', price:'69,000원', img:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg' },{ name:'[테팔] 레디 고 헤어케어 세트', price:'38,000원', img:'f/b-9bc5b22a6e956d62bd89bfb21025f9a6.png' },{ name:'[테팔] 블렌더', price:'59,000원', img:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg' }] },
+        { name:'KOMAX', logo:'f/b-a2a5bd7459415cd534fc7d60b035c991.png', img:'f/b-cd995e5b6adf6f48918b93cdadbc6a9d.jpg', items: [{ name:'[코멕스] 김치통 레드렘버 3종', price:'25,000원', img:'f/b-c77653c6c9a504e882b2dc8e7c107e9a.jpg' },{ name:'[코멕스] 메트로 그란데 텀블러 1.2L', price:'19,000원', img:'f/b-4fc8491eb3ceb38323f1d7d8bdf449aa.jpg' },{ name:'[코멕스] 써모포트 보온보냉병 1000ml', price:'26,000원', img:'f/b-day-thermos-komax3.jpg' }] },
+        { name:'Tefal', logo:'f/b-687a69502abe3bcff755a933a1e5c033.png', img:'f/b-52c9509775b8f95c498078944698ddca.jpg', items: [{ name:'[테팔] IH 일리셔스 냄비 2종', price:'69,000원', img:'f/b-38a90f0ebb49ee44877faa55382c9e73.jpg' },{ name:'[테팔] 레디 고 헤어케어 세트', price:'38,000원', img:'f/b-9bc5b22a6e956d62bd89bfb21025f9a6.png' },{ name:'[테팔] 블렌더', price:'59,000원', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg' }] },
         { name:'Glasslock', logo:'f/b-26bb48d6f8b810c9c00e92e6c44f24a5.png', img:'f/b-9dfc17697ad2fdbe80363a6482261f56.jpg', items: [{ name:'글라스락 직사각 4종 세트', price:'17,100원', img:'f/b-c3cc469b14e43157dbab3f843351153a.png' },{ name:'글라스락 차곡10조', price:'33,700원', img:'f/b-7cfdee9271750dfa92c4e98a9426cede.png' },{ name:'글라스락 직사각 2조 1100ml', price:'12,000원', img:'f/b-5bcc48efb0c9db47e095a3b38c84e7bb.png' }] }
       ],
       reviews: [{ name:'[코멕스] 김치통 레드렘버 3종', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg', thumb:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg', title:'김치 냄새가 하나도 안 새요', body:'김장 김치 옮겨 담았는데 냉장고 열어도 냄새가 전혀 안 나요. 세 가지 크기라 반찬 정리할 때도 쓰기 좋고, 빨간 뚜껑이 생각보다 예뻐서 만족합니다.', user:'김*진', date:'2026.12.08', tags:'#30대 #가족과살아요', up:12 },{ name:'[테팔] 블렌더', img:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg', thumb:'f/b-4544c3a073d9dbd2a3674bbb358c3e7c.jpg', title:'작은데 힘이 좋아요', body:'아침마다 바나나 우유 갈아 먹는데 소음도 적고 금방 갈려요. 컵째로 들고 나갈 수 있어서 출근 준비 시간이 확 줄었어요.', user:'박*은', date:'2026.12.05', tags:'#20대 #혼자살아요', up:8 },{ name:'[코멕스] 써모포트 보온보냉병', img:'f/b-6b8725cab2502b6d252490ff4e3b494a.jpg', thumb:'f/b-6b8725cab2502b6d252490ff4e3b494a.jpg', title:'보온이 오래 가요', body:'아침에 넣은 보리차가 저녁까지 따뜻해요. 손잡이가 있어 들고 다니기 편하고 세척도 어렵지 않아요.', user:'이*호', date:'2026.12.02', tags:'#40대 #아이가있어요', up:15 },{ name:'[테팔] 레디 고 헤어케어 세트', img:'f/b-494cd6ead680a71cc5d707a5e8cca68b.jpg', thumb:'f/b-494cd6ead680a71cc5d707a5e8cca68b.jpg', title:'여행용으로 딱이에요', body:'드라이기랑 고데기가 한 세트라 출장 갈 때 챙기기 좋아요. 크기는 작아도 바람이 세서 금방 말라요.', user:'최*아', date:'2026.11.29', tags:'#30대 #출장이잦아요', up:6 },{ name:'키핏 진공밀폐용기 아마존세트 20p', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg', thumb:'f/b-f9bec590ff050a0765e409410e5415f2.jpg', title:'냉장고 정리가 끝났어요', body:'20개 구성이라 크기별로 다 있어요. 진공 버튼 누르면 꽉 닫혀서 국물 있는 반찬도 새지 않아요.', user:'정*민', date:'2026.11.25', tags:'#40대 #가족과살아요', up:21 },{ name:'[코멕스] 메트로 그란데 텀블러 1.2L', img:'f/b-992a90ce0a1346c07305c26025522f10.jpg', thumb:'f/b-992a90ce0a1346c07305c26025522f10.jpg', title:'하루 물 마시기 성공', body:'1.2L라 하루 물 양 채우기 좋아요. 얼음이 오후까지 남아 있고 빨대도 편해요. 색이 고급스러워서 회사에서도 칭찬 들었어요.', user:'한*수', date:'2026.11.21', tags:'#20대 #직장인', up:9 },{ name:'글라스락 직사각 4종 세트', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg', thumb:'f/b-c5107c9fde2a6827651acf201e1da885.jpg', title:'도시락용으로 샀어요', body:'유리라 전자레인지에 바로 데울 수 있어서 좋아요. 뚜껑이 단단하게 잠기고 겹쳐서 보관하기도 편합니다.', user:'윤*래', date:'2026.11.18', tags:'#30대 #둘이살아요', up:7 },{ name:'[테팔] IH 일리셔스 냄비 2종', img:'f/b-c635e34a5c2fecfe6b5c05dfdbe3bb2e.jpg', thumb:'f/b-c635e34a5c2fecfe6b5c05dfdbe3bb2e.jpg', title:'인덕션에서 잘 돼요', body:'바닥이 두꺼워서 열이 고르게 퍼져요. 찌개 끓일 때 눌어붙지 않고, 손잡이도 잘 안 뜨거워져서 안심하고 써요.', user:'오*경', date:'2026.11.14', tags:'#50대 #요리를좋아해요', up:11 }],
@@ -555,6 +577,86 @@ class Component extends DCLogic {
     return V;
   }
 }
+</script>
+<!-- 고객사 확인용 클릭 포인트 가이드 (주소에 ?guide=0 을 붙이면 꺼짐) -->
+<style>
+.lg-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:2147483000;pointer-events:none}
+.lg-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:auto;cursor:pointer;border:0;padding:0;background:transparent}
+.lg-dot i{position:absolute;inset:4px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#fff;font:900 12px/1 Poppins,sans-serif;font-style:normal}
+.lg-dot::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(31,164,99,.45);animation:lgpulse 1.8s ease-out infinite}
+.lg-dot b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);white-space:nowrap;background:#15181E;color:#fff;font:600 12px/1.4 'Noto Sans KR',sans-serif;padding:6px 10px;border-radius:8px;opacity:0;transition:.15s;pointer-events:none}
+.lg-dot b::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#15181E}
+.lg-dot:hover b,.lg-dot:focus-visible b{opacity:1;transform:translateX(-50%)}
+.lg-bar{position:fixed;left:12px;bottom:76px;z-index:2147483001;display:flex;align-items:center;gap:10px;background:#15181E;color:#fff;font:500 13px/1 'Noto Sans KR',sans-serif;padding:10px 12px 10px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.lg-bar i{width:8px;height:8px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 3px rgba(31,164,99,.3)}
+.lg-bar.lg-off i{background:#6B7280;box-shadow:0 0 0 3px rgba(107,114,128,.3)}
+.lg-bar button{border:0;background:rgba(255,255,255,.14);color:#fff;font:600 12px/1 'Noto Sans KR',sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer}
+@keyframes lgpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lg-dot::before{animation:none}}
+</style>
+<script>
+(function(){
+  if (/[?&]guide=0\b/.test(location.search)) return;
+  var q = function(s, r){ return (r || document).querySelector(s); };
+  var byText = function(sel, t){ return Array.prototype.find.call(document.querySelectorAll(sel), function(e){ return e.textContent.trim() === t; }); };
+  var sectionOf = function(t){ var h = Array.prototype.find.call(document.querySelectorAll('h2,a,b,span'), function(e){ return e.textContent.trim() === t; }); return h && h.closest('section'); };
+  var cta = function(alt){ var img = q('img[alt="' + alt + '"]'); var a = img && img.closest('a'); if (!a) return null;
+    var c = Array.prototype.filter.call(a.querySelectorAll('span'), function(e){ return !e.querySelector('span') && /문의/.test(e.textContent); }); return c[c.length - 1] || a; };
+  var cpBox = null;
+  var P = [
+    { tip:'전체 카테고리가 열려요 · 카테고리를 누르면 하위 메뉴가 펼쳐져요', el:function(){ return q('button[aria-label="전체 카테고리"]'); }, at:'tr' },
+    { tip:'배너를 넘겨 보세요', el:function(){ return q('button[aria-label="다음 슬라이드"]'); }, at:'tl' },
+    { tip:'대량견적 문의 팝업이 열려요', el:function(){ return byText('nav a','대량견적 문의'); }, at:'tr' },
+    { tip:'입점문의 팝업이 열려요', el:function(){ return byText('nav a','입점문의'); }, at:'tr' },
+    { tip:'쿠폰을 받아 보세요', el:function(){ var b = q('button[aria-label="임직원 웰컴 쿠폰 받기"]'); if (b) cpBox = b.parentElement; return cpBox && cpBox.isConnected ? cpBox : null; }, act:function(){ var b = q('button[aria-label="임직원 웰컴 쿠폰 받기"]'); if (b) b.click(); }, at:'tr', dx:-14, dy:8 },
+    { tip:'탭을 누르면 선물 상품이 바뀌어요', el:function(){ var b = Array.prototype.filter.call(document.querySelectorAll('button[data-round]'), function(e){ return e.offsetParent; }); return b[1]; }, at:'tr' },
+    { tip:'카테고리별 BEST 순위가 바뀌어요', el:function(){ var b = document.querySelectorAll('button[role="tab"]'); return b[1]; }, at:'tr' },
+    { tip:'입점문의 팝업이 열려요', el:function(){ return cta('입점 브랜드 상품과 선물 세트'); }, at:'tr' },
+    { tip:'대량견적 문의 팝업이 열려요', el:function(){ return cta('단체 선물 세트와 견적서'); }, at:'tr' },
+    { tip:'리뷰를 누르면 상세 내용이 열려요', el:function(){ var t = q('.rv-track'); return t && t.parentElement; }, act:function(d){ var r = d.getBoundingClientRect(), cards = document.querySelectorAll('.rv-track div[role="button"]'), x = r.left + 40, y = r.top + 40; var c = Array.prototype.find.call(cards, function(e){ var b = e.getBoundingClientRect(); return b.left <= x && b.right >= x && b.top <= y && b.bottom >= y; }) || cards[0]; if (c) c.click(); }, at:'tl', dx:40, dy:14 }
+  ];
+  var done = {};
+  var layer, bar, cnt, off = false;
+  function build(){
+    layer = document.createElement('div'); layer.className = 'lg-layer'; document.body.appendChild(layer);
+    P.forEach(function(p, k){
+      var d = document.createElement('button'); d.type = 'button'; d.className = 'lg-dot'; d.setAttribute('aria-label', '클릭 포인트: ' + p.tip);
+      d.innerHTML = '<i>!</i><b></b>'; d.querySelector('b').textContent = p.tip;
+      d.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); if (p.act) p.act(d); else { var t = p.el(); if (t) t.click(); } tick(); });
+      layer.appendChild(d); p.dot = d;
+    });
+    bar = document.createElement('div'); bar.className = 'lg-bar';
+    bar.innerHTML = '<i></i><span>눌러 볼 곳 <b class="lg-n"></b>곳</span><button type="button">표시 끄기</button>';
+    cnt = bar.querySelector('.lg-n');
+    var tg = bar.querySelector('button'); tg.addEventListener('click', function(){ off = !off; layer.style.display = off ? 'none' : ''; tg.textContent = off ? '표시 켜기' : '표시 끄기'; bar.classList.toggle('lg-off', off); if (!off) tick(); });
+    document.body.appendChild(bar);
+  }
+  function tick(){
+    if (off) return;
+    var left = 0;
+    P.forEach(function(p, k){
+      var t = p.el(), d = p.dot, r = t && t.getBoundingClientRect();
+      var show = !done[k] && t && r.width > 0 && r.height > 0 && getComputedStyle(t).visibility !== 'hidden';
+      if (show) { var cx = Math.min(Math.max(p.act ? (p.at === 'tl' ? r.left + 20 + (p.dx || 0) : r.right - 20) : r.left + r.width / 2, 0), innerWidth - 1), cy = Math.min(Math.max(p.act ? r.top + 20 + (p.dy || 0) : r.top + r.height / 2, 0), innerHeight - 1); var top = (r.bottom > 0 && r.top < innerHeight) ? document.elementFromPoint(cx, cy) : t; if (top && !t.contains(top) && !(top.closest && top.closest('.lg-layer'))) show = false; }
+      d.style.display = show ? '' : 'none';
+      if (!done[k]) left++;
+      if (!show) return;
+      var fixed = false, n = t; while (n && n !== document.body) { if (getComputedStyle(n).position === 'fixed') { fixed = true; break; } n = n.parentElement; }
+      var x = (p.at === 'tl' ? r.left + 4 : r.right - 4) + (p.dx || 0), y = r.top + 4 + (p.dy || 0);
+      d.style.left = (x + (fixed ? 0 : 0) + window.scrollX) + 'px';
+      d.style.top = (y + window.scrollY) + 'px';
+    });
+    cnt.textContent = left;
+  }
+  function start(){
+    if (!document.querySelector('button[aria-label="전체 카테고리"]')) return setTimeout(start, 300);
+    build(); tick();
+    setInterval(tick, 400);
+    window.addEventListener('scroll', tick, { passive:true });
+    window.addEventListener('resize', tick);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 </script>
 </body>
 </html>
