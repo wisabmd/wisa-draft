@@ -17,6 +17,7 @@
 body{margin:0;background:#fff}
 a{color:inherit;text-decoration:none}a:hover{color:#1A7F4B}
 button{font-family:inherit;cursor:pointer}
+.lv-sub{display:inline-flex;align-items:center;height:20px;line-height:20px}
 @keyframes sdmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes sdcoin{0%{transform:rotateY(0)}16%{transform:rotateY(360deg)}22%{transform:rotateY(330deg)}26%,100%{transform:rotateY(360deg)}}.sd-coin{animation:sdcoin 5s ease-in-out infinite;transform-style:preserve-3d}@media (prefers-reduced-motion:reduce){.sd-coin{animation:none}}
 .rv-track:hover{animation-play-state:paused}
 </style>
@@ -50,10 +51,10 @@ button{font-family:inherit;cursor:pointer}
 </nav>
 <div style="background:#F4F6FA">
 <div style="max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;font-size:13px">
-<a href="#" onClick="{{goDay}}" style="font-family:Poppins,sans-serif;font-weight:700;color:#E5402B">lioob DAY</a>
-<a href="#" onClick="{{goPick}}" style="font-family:Poppins,sans-serif;font-weight:700">lioob PICK</a>
-<a href="#" onClick="{{goOnly}}" style="font-family:Poppins,sans-serif;font-weight:700">lioob ONLY</a>
-<a href="#" onClick="{{openQ}}" style="font-weight:700;color:#155A38">대량견적 문의</a><a href="#" onClick="{{openPop}}" style="font-weight:700;color:#155A38">입점문의</a>
+<a href="#" class="lv-sub" onClick="{{goDay}}" style="font-family:Poppins,sans-serif;font-weight:700;color:#E5402B">lioob DAY</a>
+<a href="#" class="lv-sub" onClick="{{goPick}}" style="font-family:Poppins,sans-serif;font-weight:700">lioob PICK</a>
+<a href="#" class="lv-sub" onClick="{{goOnly}}" style="font-family:Poppins,sans-serif;font-weight:700">lioob ONLY</a>
+<a href="#" class="lv-sub" onClick="{{openQ}}" style="font-weight:700;color:#155A38">대량견적 문의</a><a href="#" class="lv-sub" onClick="{{openPop}}" style="font-weight:700;color:#155A38">입점문의</a>
 </div>
 </div>
 </header>
