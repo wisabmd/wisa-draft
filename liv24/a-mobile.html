@@ -84,7 +84,7 @@ button{font-family:inherit;cursor:pointer}
 <!-- 히어로 슬라이드 -->
 <section style="padding:16px 16px 0">
 <div style="height:380px;border-radius:18px;background:#E9EDF5;position:relative;overflow:hidden">
-<img src="{{cur.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:{{cur.mpos}}">
+<sc-if value="{{cur.noVid}}" hint-placeholder-val="{{ false }}"><img src="{{cur.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:{{cur.mpos}}"></sc-if><sc-if value="{{cur.isVid}}" hint-placeholder-val="{{ true }}"><video data-hero src="{{cur.vid}}" poster="{{cur.img}}" autoplay muted loop playsinline preload="auto" aria-label="선물을 주고받는 임직원 영상" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:{{cur.mpos}}"></video></sc-if>
 <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(0deg,rgba(10,20,15,.62) 0%,rgba(10,20,15,0) 100%)"></div>
 <div style="position:absolute;left:20px;right:20px;bottom:22px;color:#fff;display:flex;flex-direction:column;gap:8px;text-shadow:0 1px 10px rgba(0,0,0,.25)">
 <span style="font-family:Poppins,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;opacity:.9">{{cur.eyebrow}}</span>
@@ -102,7 +102,7 @@ button{font-family:inherit;cursor:pointer}
 <!-- 나의 복지 정보 -->
 <section aria-label="나의 복지 정보" style="padding:16px 16px 0">
 <div style="border:1px solid #E3E7EE;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#6B7280">WISA 임직원</span><b style="font-size:17px">홍길동님, 반가워요</b></div><a href="#" style="font-size:11px;color:#6B7280;border:1px solid #E3E7EE;border-radius:999px;padding:4px 10px;white-space:nowrap">로그아웃</a></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#6B7280"><b style="color:#15181E">WISA</b> 임직원</span><b style="font-size:17px">홍길동님, 반가워요</b></div><a href="#" style="font-size:11px;color:#6B7280;border:1px solid #E3E7EE;border-radius:999px;padding:4px 10px;white-space:nowrap">로그아웃</a></div>
 <div style="background:#155A38;color:#fff;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
 <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#CFE3D6">사용 가능 복지포인트</span><span style="display:flex;align-items:center;gap:8px;perspective:200px"><b style="font-family:Poppins,sans-serif;font-size:24px;letter-spacing:-.5px">350,000<span style="font-size:15px;margin-left:3px">P</span></b><svg class="sd-coin" width="26" height="26" viewBox="0 0 34 34" aria-hidden="true" style="flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))"><defs><linearGradient id="sdcgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".55" stop-color="#F2C230"/><stop offset="1" stop-color="#C98F0E"/></linearGradient></defs><circle cx="17" cy="17" r="16" fill="url(#sdcgm)"/><circle cx="17" cy="17" r="12.5" fill="none" stroke="#B57F0A" stroke-width="1.4" opacity=".7"/><text x="17" y="22.5" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" font-weight="800" fill="#8A5E00">P</text></svg></span></span>
 <a href="#" style="background:#fff;color:#155A38;font-size:12px;font-weight:700;padding:9px 12px;border-radius:999px;white-space:nowrap">포인트 내역</a>
@@ -389,14 +389,15 @@ button{font-family:inherit;cursor:pointer}
 <script type="text/x-dc" data-dc-script data-props='{"corner":{"editor":"enum","options":["단정하게","둥글게"],"default":"단정하게"},"$preview":{"width":390,"height":7600}}'>
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, pop: 0, qk: 1 }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
-  componentDidMount(){ this.t = setInterval(() => { const n = { now: Date.now() }; if (this.state.playing && Math.floor(Date.now()/1000) % 5 === 0) n.slide = (this.state.slide + 1) % 3; this.setState(n); }, 1000); }
+  componentDidMount(){ this.k = 0; this.t = setInterval(() => { const n = { now: Date.now() }; if (this.state.playing) { this.k++; const d = this.state.slide === 0 ? 10 : 5; if (this.k >= d) { this.k = 0; n.slide = (this.state.slide + 1) % 3; } } this.setState(n); this.vplay(); }, 1000); this.vplay(); }
+  vplay(){ document.querySelectorAll('video[data-hero]').forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }
   componentWillUnmount(){ clearInterval(this.t); }
   goTo(e, id) { if (e && e.preventDefault) e.preventDefault(); const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: y, behavior: 'smooth' }); }
   renderVals() {
     const SL = [
+      { vid:'f/b-main-gift-video.mp4', img:'f/b-main-gift-video-poster.jpg', pos:'60% 50%', side:'50% 50%', mpos:'62% 50%', ov:'linear-gradient(90deg,rgba(10,20,15,.7) 0%,rgba(10,20,15,.45) 45%,rgba(10,20,15,0) 72%)', ink:'#fff', ey:'#9FD8B5', ts:'0 1px 12px rgba(0,0,0,.25)', don:'#fff', doff:'rgba(255,255,255,.55)', eyebrow:'CORPORATE GIFT', title:'마음을 전하는 선물,\n예산에 맞춰 고르세요', sub:'명절·기념일 단체 선물은 대량 견적으로.', cta:'기업선물관 가기' },
       { img:'f/b-d2b38baab264f7c4297968a10a9922bc.jpg', pos:'90% 50%', side:'60% 50%', mpos:'74% 50%', ov:'linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 72%)', ink:'#15181E', ey:'#155A38', ts:'none', don:'#155A38', doff:'rgba(21,90,56,.3)', eyebrow:'PRICE FLIPPED. LIFE UPGRADED.', title:'그 가격이 당연하다는\n생각을 뒤집습니다.', sub:'매일 쓰는 물건을 더 부담 없는 가격에.', cta:'이달의 특가 보기' },
-      { img:'f/b-b7ff17eb1bfbcbe64788194ebb35d496.jpg', pos:'90% 50%', side:'35% 50%', mpos:'72% 50%', ov:'linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 72%)', ink:'#15181E', ey:'#155A38', ts:'none', don:'#155A38', doff:'rgba(21,90,56,.3)', eyebrow:'lioob DAY', title:'한 달에 한 번,\n가격을 뒤집는 날', sub:'회원만 누리는 월간 특가가 시작됐어요.', cta:'lioob DAY 바로가기' },
-      { img:'f/b-d3459fe3a73f480fa9a7ba03996e5a46.jpg', pos:'90% 50%', side:'50% 50%', mpos:'72% 50%', ov:'linear-gradient(90deg,rgba(10,20,15,.7) 0%,rgba(10,20,15,.45) 45%,rgba(10,20,15,0) 72%)', ink:'#fff', ey:'#9FD8B5', ts:'0 1px 12px rgba(0,0,0,.25)', don:'#fff', doff:'rgba(255,255,255,.55)', eyebrow:'CORPORATE GIFT', title:'마음을 전하는 선물,\n예산에 맞춰 고르세요', sub:'명절·기념일 단체 선물은 대량 견적으로.', cta:'기업선물관 가기' }
+      { img:'f/b-b7ff17eb1bfbcbe64788194ebb35d496.jpg', pos:'90% 50%', side:'35% 50%', mpos:'72% 50%', ov:'linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 72%)', ink:'#15181E', ey:'#155A38', ts:'none', don:'#155A38', doff:'rgba(21,90,56,.3)', eyebrow:'lioob DAY', title:'한 달에 한 번,\n가격을 뒤집는 날', sub:'회원만 누리는 월간 특가가 시작됐어요.', cta:'lioob DAY 바로가기' }
     ];
     const MEGA = [
         { t:'주방·생활', s:1, items:['밀폐용기','냄비','프라이팬','조리도구','수납','청소·욕실용품'] },
@@ -415,7 +416,7 @@ class Component extends DCLogic {
         { t:'교육·자기계발', s:4, items:['도서','온라인교육','자격증','어학','직무교육'] }
       ];
     const n = SL.length, i = this.state.slide;
-    const go = (k) => this.setState({ slide: (k + n) % n });
+    const go = (k) => { this.k = 0; this.setState({ slide: (k + n) % n }); };
     const left = Math.max(0, this.end - this.state.now), pad = (v) => String(v).padStart(2, '0');
     const P = [
       { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
@@ -451,8 +452,8 @@ class Component extends DCLogic {
       menuDay: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-day'); }, menuPick: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-pick'); }, menuOnly: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-only'); }, menuPartner: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-partner'); }, menuCorp: (e) => { this.setState({ menu: false }); this.goTo(e, 'sd-partner'); },
       openPop: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ pop: 1 }); }, closePop: () => this.setState({ pop: 0 }), sendPop: () => this.setState({ pop: 2 }),
       cornerCls,
-      cats: [{ n:'주방·생활', icon:'f/b-0b20ae62bd5820a41e34b7b02514a729.png' },{ n:'가전', icon:'f/b-0386fe05efdfb650af11b782d7bd629f.png' },{ n:'식품', icon:'f/b-c0ddf57b2cb5adae21c4edd35bb7133b.png' },{ n:'건강·헬스', icon:'f/b-69f331e9316c725f3af4914d4ac1e668.png' },{ n:'뷰티', icon:'f/b-96703e85462311507bca618213a9be11.png' },{ n:'디지털·IT', icon:'f/b-7d30f784f0e8698f8505f15af22110d2.png' },{ n:'침구', icon:'f/b-bf2834937d82e05e6bb048bcf1539f3b.png' },{ n:'기업선물', icon:'f/b-3b87c00a659d72f61f537a740ff33165.png' }],
-      cur: SL[i], prevSlide: SL[(i + n - 1) % n], nextSlide: SL[(i + 1) % n], curNo: pad(i + 1), total: pad(n),
+      cats: [{ n:'주방·생활', icon:'f/b-cat-kitchen.png' },{ n:'가전', icon:'f/b-cat-appliance.png' },{ n:'식품', icon:'f/b-cat-food.png' },{ n:'건강·헬스', icon:'f/b-cat-health.png' },{ n:'뷰티', icon:'f/b-cat-beauty.png' },{ n:'디지털·IT', icon:'f/b-cat-digital.png' },{ n:'침구', icon:'f/b-cat-bedding.png' },{ n:'기업선물', icon:'f/b-cat-gift.png' }],
+      cur: { ...SL[i], isVid: !!SL[i].vid, noVid: !SL[i].vid }, prevSlide: SL[(i + n - 1) % n], nextSlide: SL[(i + 1) % n], curNo: pad(i + 1), total: pad(n),
       prev: () => go(i - 1), next: () => go(i + 1), playing: this.state.playing, paused: !this.state.playing,
       toggle: () => this.setState({ playing: !this.state.playing }),
       dots: SL.map((x, k) => ({ on: k === i, off: k !== i, go: () => go(k), label: (k + 1) + '번 슬라이드' })),
