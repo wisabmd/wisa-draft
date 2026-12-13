@@ -93,8 +93,8 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div style="position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:6px;background:rgba(21,24,30,.55);border-radius:999px;padding:4px 6px 4px 12px;color:#fff;font-family:Poppins,sans-serif;font-size:12px">
 <b>{{curNo}}</b><span style="opacity:.6">/ {{total}}</span>
-<button onClick="{{prev}}" aria-label="이전 슬라이드" style="width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<button onClick="{{next}}" aria-label="다음 슬라이드" style="width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+<button onClick="{{prev}}" aria-label="이전 슬라이드" style="width:26px;height:26px;border-radius:50%;border:0;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button onClick="{{next}}" aria-label="다음 슬라이드" style="width:26px;height:26px;border-radius:50%;border:0;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 </div>
 </section>
@@ -111,6 +111,13 @@ button{font-family:inherit;cursor:pointer}
 <a href="#" style="padding:10px 2px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6B7280"><b style="font-size:16px;color:#15181E;font-family:Poppins,sans-serif">3</b>쿠폰</a>
 <a href="#" style="padding:10px 2px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6B7280;border-left:1px solid #EEF1F6;border-right:1px solid #EEF1F6"><b style="font-size:16px;color:#15181E;font-family:Poppins,sans-serif">2</b>장바구니</a>
 <a href="#" style="padding:10px 2px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6B7280"><b style="font-size:16px;color:#15181E;font-family:Poppins,sans-serif">1</b>배송중</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<a href="#" style="height:42px;border-radius:10px;border:1px solid #155A38;color:#155A38;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#155A38" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"></path></svg>회원 등급 및 혜택</a>
+<div style="display:flex;flex-direction:column;border-top:1px solid #EEF1F6">
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:11px 2px;font-size:13px;color:#374151;border-bottom:1px solid #EEF1F6"><span>관심 상품</span><span style="display:flex;align-items:center;gap:4px"><b style="color:#15181E;font-family:Poppins,sans-serif">5</b>개<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:11px 2px;font-size:13px;color:#374151;border-bottom:1px solid #EEF1F6"><span>답변 대기 문의</span><span style="display:flex;align-items:center;gap:4px"><b style="color:#E5402B;font-family:Poppins,sans-serif">1</b>건<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+</div>
 </div>
 </div>
 </section>
@@ -181,7 +188,7 @@ button{font-family:inherit;cursor:pointer}
 <section style="padding:56px 16px 0">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0;font-size:20px;font-weight:900">기업선물관</h2><a href="#" style="font-size:12px;color:#6B7280">More +</a></div>
 <div style="position:relative;height:220px;border-radius:16px;overflow:hidden;margin-bottom:16px;background:#E4E1DB">
-<img src="f/b-a39c52f2b06d8307995b13850985d436.jpg" alt="임직원들이 단체 선물을 함께 고르는 모습" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 22%">
+<img src="f/b-gift-banner-warm.jpg" alt="임직원들이 단체 선물을 함께 고르는 모습" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 22%">
 <div style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;max-width:220px">
 <span style="font-family:Poppins,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#1A7F4B">CORPORATE GIFT</span>
 <b style="font-size:15px;line-height:1.35;color:#155A38">마음을 전하는 선물,<br>예산에 맞춰 고르세요</b>
