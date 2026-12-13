@@ -396,7 +396,7 @@ button{font-family:inherit;cursor:pointer}
 <script type="text/x-dc" data-dc-script data-props='{"corner":{"editor":"enum","options":["단정하게","둥글게"],"default":"단정하게"},"$preview":{"width":390,"height":7600}}'>
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, pop: 0, qk: 1 }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
-  componentDidMount(){ this.k = 0; this.t = setInterval(() => { const n = { now: Date.now() }; if (this.state.playing) { this.k++; const d = this.state.slide === 0 ? 10 : 5; if (this.k >= d) { this.k = 0; n.slide = (this.state.slide + 1) % 3; } } this.setState(n); this.vplay(); }, 1000); this.vplay(); }
+  componentDidMount(){ this.k = 0; this.t = setInterval(() => { const n = { now: Date.now() }; this.setState(n); this.vplay(); }, 1000); this.vplay(); }
   vplay(){ document.querySelectorAll('video[data-hero]').forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }
   componentWillUnmount(){ clearInterval(this.t); }
   goTo(e, id) { if (e && e.preventDefault) e.preventDefault(); const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: y, behavior: 'smooth' }); }

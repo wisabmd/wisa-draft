@@ -109,10 +109,8 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{d.off}}" hint-placeholder-val="{{ true }}"><button onClick="{{d.go}}" aria-label="{{d.label}}" style="width:8px;height:8px;border-radius:999px;border:0;background:{{cur.doff}};padding:0"></button></sc-if>
 </sc-for>
 </div>
-<div style="position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:rgba(21,24,30,.55);border-radius:999px;padding:6px 8px 6px 14px;color:#fff;font-family:Poppins,sans-serif;font-size:13px">
+<div style="position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:rgba(21,24,30,.55);border-radius:999px;padding:6px 14px;color:#fff;font-family:Poppins,sans-serif;font-size:13px">
 <b>{{curNo}}</b><span style="opacity:.6">/ {{total}}</span>
-<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><button onClick="{{toggle}}" aria-label="자동 재생 멈춤" style="width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="5" y="4" width="5" height="16"></rect><rect x="14" y="4" width="5" height="16"></rect></svg></button></sc-if>
-<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggle}}" aria-label="자동 재생" style="width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button></sc-if>
 </div>
 </div>
 <aside aria-label="나의 복지 정보" style="flex:1 1 280px;min-height:420px;box-sizing:border-box;border:1px solid #E3E7EE;border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
@@ -438,7 +436,7 @@ button{font-family:inherit;cursor:pointer}
 <script type="text/x-dc" data-dc-script data-props='{"corner":{"editor":"enum","options":["단정하게","둥글게"],"default":"단정하게"},"$preview":{"width":1440,"height":8300}}'>
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, pop: 0, qk: 1 }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
-  componentDidMount(){ this.k = 0; this.t = setInterval(() => { const n = { now: Date.now() }; if (this.state.playing) { this.k++; const d = this.state.slide === 0 ? 10 : 5; if (this.k >= d) { this.k = 0; n.slide = (this.state.slide + 1) % 3; } } this.setState(n); this.vplay(); }, 1000); this.vplay(); }
+  componentDidMount(){ this.k = 0; this.t = setInterval(() => { const n = { now: Date.now() }; this.setState(n); this.vplay(); }, 1000); this.vplay(); }
   vplay(){ document.querySelectorAll('video[data-hero]').forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }
   componentWillUnmount(){ clearInterval(this.t); }
   goTo(e, id) { if (e && e.preventDefault) e.preventDefault(); const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + window.scrollY + 70; window.scrollTo({ top: y, behavior: 'smooth' }); }
