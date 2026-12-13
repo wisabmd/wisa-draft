@@ -20,7 +20,7 @@ button{font-family:inherit;cursor:pointer}
 .m-row{scrollbar-width:none}.m-row::-webkit-scrollbar{display:none}
 @keyframes sdmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes sdcoin{0%{transform:rotateY(0)}16%{transform:rotateY(360deg)}22%{transform:rotateY(330deg)}26%,100%{transform:rotateY(360deg)}}.sd-coin{animation:sdcoin 5s ease-in-out infinite;transform-style:preserve-3d}@media (prefers-reduced-motion:reduce){.sd-coin{animation:none}}
 .rv-track:hover{animation-play-state:paused}
-@keyframes bflip{0%{transform:perspective(700px) rotateX(-90deg);opacity:.2}60%{transform:perspective(700px) rotateX(12deg);opacity:1}100%{transform:perspective(700px) rotateX(0)}}.bk-flip{transform-origin:50% 0;animation:bflip .7s cubic-bezier(.2,.7,.3,1) both}@media (prefers-reduced-motion:reduce){.bk-flip{animation:none}}
+@keyframes bkin{0%{transform:perspective(420px) rotateX(90deg)}70%{transform:perspective(420px) rotateX(-12deg)}100%{transform:perspective(420px) rotateX(0)}}@keyframes bkout{0%{transform:perspective(420px) rotateX(0)}100%{transform:perspective(420px) rotateX(-90deg)}}.bk-in{transform-origin:50% 50%;animation:bkin .26s .16s cubic-bezier(.2,.9,.3,1.2) both}.bk-out{position:relative}.bk-out>*{position:relative;z-index:1}.bk-out::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#155A38;transform-origin:50% 50%;animation:bkout .16s cubic-bezier(.6,0,.9,.5) forwards}@media (prefers-reduced-motion:reduce){.bk-in,.bk-out::before{animation:none}.bk-out::before{display:none}}
 </style>
 </helmet>
 <div class="{{cornerCls}}" style="max-width:480px;margin:0 auto;box-sizing:border-box;font-family:'Noto Sans KR',system-ui,sans-serif;color:#15181E;background:#fff;position:relative">
@@ -239,8 +239,9 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <ol style="margin:0 16px 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{rank}}" as="r" hint-placeholder-count="5">
-<sc-if value="{{r.top}}" hint-placeholder-val="{{ false }}"><li class="bk-flip" style="display:flex;gap:10px;align-items:center;height:42px;padding:0 14px;border-radius:10px;font-size:13px;background:#155A38;color:#fff;font-weight:700"><b style="font-family:Poppins,sans-serif;width:18px">{{r.no}}</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.name}}</span></li></sc-if>
+<sc-if value="{{r.top}}" hint-placeholder-val="{{ false }}"><li class="bk-in" style="display:flex;gap:10px;align-items:center;height:42px;padding:0 14px;border-radius:10px;font-size:13px;background:#155A38;color:#fff;font-weight:700"><b style="font-family:Poppins,sans-serif;width:18px">{{r.no}}</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.name}}</span></li></sc-if>
 <sc-if value="{{r.rest}}" hint-placeholder-val="{{ true }}"><li style="display:flex;gap:10px;align-items:center;height:42px;padding:0 14px;border-radius:10px;font-size:13px;color:#374151;background:#fff"><b style="font-family:Poppins,sans-serif;width:18px">{{r.no}}</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.name}}</span></li></sc-if>
+<sc-if value="{{r.prev}}" hint-placeholder-val="{{ false }}"><li class="bk-out" style="display:flex;gap:10px;align-items:center;height:42px;padding:0 14px;border-radius:10px;font-size:13px;color:#374151;background:#fff"><b style="font-family:Poppins,sans-serif;width:18px">{{r.no}}</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.name}}</span></li></sc-if>
 </sc-for>
 </ol>
 <div class="m-row" style="display:flex;gap:10px;overflow-x:auto;padding:0 16px">
@@ -474,7 +475,7 @@ button{font-family:inherit;cursor:pointer}
 <script type="text/x-dc" data-dc-script data-props='{"corner":{"editor":"enum","options":["단정하게","둥글게"],"default":"단정하게"},"$preview":{"width":390,"height":7600}}'>
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, vote: 0, pop: 0, q: 0, qk: 1, cp: '' }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
-  componentDidMount(){ this.k = 0; this.rc = 0; this.t = setInterval(() => { const n = { now: Date.now() }; this.rc = (this.rc + 1) % 5; if (this.rc === 0) n.rkn = ((this.state.rkn || 0) + 1) % 5; this.setState(n); this.vplay(); }, 1000); this.vplay(); }
+  componentDidMount(){ this.k = 0; this.rc = 0; this.t = setInterval(() => { const n = { now: Date.now() }; this.rc = (this.rc + 1) % 5; if (this.rc === 0) { n.rkp = this.state.rkn || 0; n.rkn = ((this.state.rkn || 0) + 1) % 5; } this.setState(n); this.vplay(); }, 1000); this.vplay(); }
   vplay(){ document.querySelectorAll('video[data-hero]').forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }
   componentWillUnmount(){ clearInterval(this.t); }
   goTo(e, id) { if (e && e.preventDefault) e.preventDefault(); const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: y, behavior: 'smooth' }); }
@@ -547,7 +548,7 @@ class Component extends DCLogic {
     const gift = GIFT[this.state.tier] || GIFT[0];
     const rnames = ['[코멕스] 김치통 레드렘버 3종','[테팔] IH 일리셔스 냄비 2종','[코멕스] 써모포트 보온보냉병','[코멕스] 메트로 그란데 텀블러','글라스락 직사각 4종 세트','[테팔] 레디 고 헤어케어 세트','키핏 진공밀폐용기 아마존세트 20p','글라스락 차곡10조','쿡라이트 스텐 멀티터너','글라스락 직사각 2조 1100ml'];
     const rk = rnames.slice(this.state.bt).concat(rnames.slice(0, this.state.bt)).slice(0, 5);
-    const rank = rk.map((n, i) => ({ no: i + 1, name: n, top: i === (this.state.rkn || 0), rest: i !== (this.state.rkn || 0) }));
+    const rank = rk.map((n, i) => ({ no: i + 1, name: n, top: i === (this.state.rkn || 0), rest: i !== (this.state.rkn || 0) && i !== this.state.rkp, prev: i !== (this.state.rkn || 0) && i === this.state.rkp }));
     const bestPool = [P[0], P[3], P[2], P[1], P[4]];
     const best = [0,1,2].map(k => ({ ...bestPool[(k + this.state.bt) % 5], no: k + 1 }));
     const cornerCls = (this.props.corner ?? '단정하게') === '둥글게' ? 'r-soft' : 'r-tight';
