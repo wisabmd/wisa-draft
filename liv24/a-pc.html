@@ -240,7 +240,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px">
 <sc-for list="{{gift}}" as="p" hint-placeholder-count="4">
 <a href="Detail.dc.html" style="display:flex;flex-direction:column;gap:10px;min-width:0">
-<span style="aspect-ratio:1/1;background:#F2F2F2;border-radius:16px;overflow:hidden;display:block"><img src="{{p.img}}" alt="{{p.name}}" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block"></span>
+<span style="aspect-ratio:1/1;background:#EAEAE9;border-radius:16px;overflow:hidden;display:block"><img src="{{p.img}}" alt="{{p.name}}" style="width:100%;height:100%;object-fit:cover;display:block"></span>
 <span style="font-size:12px;color:#6B7280">{{p.seller}}</span>
 <span style="font-size:15px;line-height:1.4">{{p.name}}</span>
 <span style="display:flex;gap:6px;align-items:baseline;flex-wrap:wrap"><b style="color:#E5402B;font-size:17px">{{p.rate}}</b><b style="font-size:17px">{{p.price}}</b><s style="color:#9AA3B2;font-size:12px">{{p.orig}}</s></span><span style="font-size:12px;color:#155A38">대량 견적 가능</span>
@@ -504,10 +504,10 @@ class Component extends DCLogic {
     const tiers = labels.map((l, i) => ({ label: l, pick: () => this.setState({ tier: i }), on: this.state.tier === i, off: this.state.tier !== i }));
     const g = labels[this.state.tier];
     const gift = [
-      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-267bc9aa728ab34fd5f7665ea7e24e06.jpg' },
-      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-1ea87396907c395964491c3ea404c9eb.jpg' },
-      { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-2da02b4360e4ed360f7f1318ef08cc4e.jpg' },
-      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-84a5cdc37c9c77550f2eff2bce423585.jpg' }
+      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
+      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
+      { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' },
+      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' }
     ];
     const rnames = ['[코멕스] 김치통 레드렘버 3종','[테팔] IH 일리셔스 냄비 2종','[코멕스] 써모포트 보온보냉병','[코멕스] 메트로 그란데 텀블러','글라스락 직사각 4종 세트','[테팔] 레디 고 헤어케어 세트','키핏 진공밀폐용기 아마존세트 20p','글라스락 차곡10조','쿡라이트 스텐 멀티터너','글라스락 직사각 2조 1100ml'];
     const rk = rnames.slice(this.state.bt).concat(rnames.slice(0, this.state.bt)).slice(0, 5);
