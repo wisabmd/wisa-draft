@@ -194,9 +194,9 @@ button{font-family:inherit;cursor:pointer}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px">
 <sc-for list="{{coupons}}" as="c" hint-placeholder-count="3">
 <div style="position:relative;min-width:0">
-<img src="{{c.img}}" alt="{{c.amt}} {{c.name}} · {{c.cond}}" style="width:100%;height:auto;display:block">
-<sc-if value="{{c.todo}}" hint-placeholder-val="{{ true }}"><button onClick="{{c.take}}" aria-label="{{c.name}} 받기" style="position:absolute;right:3.2%;top:4%;bottom:11%;width:23.6%;border:0;background:transparent;cursor:pointer;border-radius:0 12px 12px 0"></button></sc-if>
-<sc-if value="{{c.got}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;right:3.2%;top:4%;bottom:11%;width:23.6%;border-radius:0 12px 12px 0;background:rgba(255,255,255,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#6B7280;font-size:13px;font-weight:700"><span style="width:36px;height:36px;border-radius:50%;background:#E3E7EE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>받기 완료</div></sc-if>
+<img src="{{c.img}}" alt="{{c.amt}} {{c.name}} · {{c.cond}}" style="width:100%;height:auto;display:block;mix-blend-mode:multiply">
+<sc-if value="{{c.todo}}" hint-placeholder-val="{{ true }}"><button onClick="{{c.take}}" aria-label="{{c.name}} 받기" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border:0;background:transparent;cursor:pointer;border-radius:0 12px 12px 0"></button></sc-if>
+<sc-if value="{{c.got}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border-radius:0 12px 12px 0;background:rgba(255,255,255,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#6B7280;font-size:13px;font-weight:700"><span style="width:36px;height:36px;border-radius:50%;background:#E3E7EE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>받기 완료</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -502,9 +502,9 @@ class Component extends DCLogic {
       drawerX: this.state.menu ? '0' : '-105%', dimOpacity: this.state.menu ? '1' : '0', dimEvents: this.state.menu ? 'auto' : 'none',
       megaList: MEGA.map((g, k) => ({ ...g, soon: g.s > 1, soonLabel: g.s + '단계 오픈 예정', open: this.state.open === k, rot: this.state.open === k ? '180deg' : '0deg', toggle: () => this.setState({ open: this.state.open === k ? -1 : k }) })),
       coupons: [
-        { id:'a', img:'f/b-aace79b1cc62130ebb345606710104e7.png', amt:'5,000원', name:'임직원 웰컴 쿠폰', cond:'3만원 이상 구매 시 · [사용 기한]' },
-        { id:'b', img:'f/b-2a688cab74c51ceefe27d8cd09e7badf.png', amt:'10%', name:'주방·생활 카테고리 쿠폰', cond:'최대 10,000원 할인 · [사용 기한]' },
-        { id:'c', img:'f/b-e28c52a70d4b8dfe7a12e2b03402a43b.png', amt:'무료배송', name:'주말 배송비 쿠폰', cond:'금~일 주문 시 · [사용 기한]' }
+        { id:'a', img:'f/b-cc5c878bf882a7bc2ee39687d1063565.png', amt:'5,000원', name:'임직원 웰컴 쿠폰', cond:'3만원 이상 구매 시 · [사용 기한]' },
+        { id:'b', img:'f/b-3d75d1a0497ffdfcdcde7096d85085cd.png', amt:'10%', name:'주방·생활 카테고리 쿠폰', cond:'최대 10,000원 할인 · [사용 기한]' },
+        { id:'c', img:'f/b-5eefe18e63ea50133866a1380f956c04.png', amt:'무료배송', name:'주말 배송비 쿠폰', cond:'금~일 주문 시 · [사용 기한]' }
       ].map(c => ({ ...c, got: !!this.state.got[c.id], todo: !this.state.got[c.id], take: () => this.setState({ got: { ...this.state.got, [c.id]: true } }) })),
       deal, best, btabs, only: [
         { seller:'쿡라이트', name:'쿡라이트 스텐 멀티터너', rate:'66%', price:'6,500원', orig:'19,000원', img:'f/b-902b8bf54191d07f613c3cb46aa9d784.png' },
