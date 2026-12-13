@@ -202,7 +202,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="position:relative;min-width:0">
 <img src="{{c.img}}" alt="{{c.amt}} {{c.name}} · {{c.cond}}" style="width:100%;height:auto;display:block;mix-blend-mode:multiply">
 <sc-if value="{{c.todo}}" hint-placeholder-val="{{ true }}"><button onClick="{{c.take}}" aria-label="{{c.name}} 받기" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border:0;background:transparent;cursor:pointer;border-radius:0 12px 12px 0"></button></sc-if>
-<sc-if value="{{c.got}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border-radius:0 12px 12px 0;background:rgba(255,255,255,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#6B7280;font-size:13px;font-weight:700"><span style="width:36px;height:36px;border-radius:50%;background:#E3E7EE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>받기 완료</div></sc-if>
+<sc-if value="{{c.got}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;right:3.2%;top:5.2%;bottom:16.3%;width:24.4%;border-radius:0 12px 12px 0;background:#EBEFE9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#6B7280;font-size:13px;font-weight:700"><span style="width:36px;height:36px;border-radius:50%;background:#E3E7EE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>받기 완료</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -381,9 +381,9 @@ button{font-family:inherit;cursor:pointer}
 <div role="dialog" aria-modal="true" aria-labelledby="pt-title" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px">
 <div onClick="{{closePop}}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.5)"></div>
 <div style="position:relative;width:640px;max-width:100%;max-height:calc(100vh - 48px);overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(10,20,15,.25)">
-<div style="position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid #E3E7EE;z-index:1">
-<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#155A38">PARTNER</span><h3 id="pt-title" style="margin:4px 0 0;font-size:22px;font-weight:900">입점 문의</h3></div>
-<button onClick="{{closePop}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:#F4F6FA;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181E" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="position:sticky;top:0;background:#155A38;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;z-index:1">
+<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#9FD8B5">PARTNER</span><h3 id="pt-title" style="margin:4px 0 0;font-size:22px;font-weight:900;color:#fff">입점 문의</h3></div>
+<button onClick="{{closePop}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:rgba(255,255,255,.14);border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 <sc-if value="{{popForm}}" hint-placeholder-val="{{ true }}">
 <div style="padding:24px 28px 28px;display:flex;flex-direction:column;gap:16px;font-size:14px">
@@ -441,9 +441,9 @@ button{font-family:inherit;cursor:pointer}
 <div role="dialog" aria-modal="true" aria-labelledby="qt-title" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px">
 <div onClick="{{closeQ}}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.5)"></div>
 <div style="position:relative;width:640px;max-width:100%;max-height:calc(100vh - 48px);overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(10,20,15,.25)">
-<div style="position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid #E3E7EE;z-index:1">
-<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#155A38">CORPORATE GIFT</span><h3 id="qt-title" style="margin:4px 0 0;font-size:22px;font-weight:900">대량견적 문의</h3></div>
-<button onClick="{{closeQ}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:#F4F6FA;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181E" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="position:sticky;top:0;background:#155A38;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;z-index:1">
+<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#9FD8B5">CORPORATE GIFT</span><h3 id="qt-title" style="margin:4px 0 0;font-size:22px;font-weight:900;color:#fff">대량견적 문의</h3></div>
+<button onClick="{{closeQ}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:rgba(255,255,255,.14);border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 <sc-if value="{{qForm}}" hint-placeholder-val="{{ true }}">
 <div style="padding:24px 28px 28px;display:flex;flex-direction:column;gap:16px;font-size:14px">
@@ -599,8 +599,8 @@ class Component extends DCLogic {
 <!-- 고객사 확인용 클릭 포인트 가이드 (주소에 ?guide=0 을 붙이면 꺼짐) -->
 <style>
 .lg-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:2147483000;pointer-events:none}
-.lg-dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:auto;cursor:pointer;border:0;padding:0;background:transparent}
-.lg-dot i{position:absolute;inset:5px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.25)}
+.lg-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:auto;cursor:pointer;border:0;padding:0;background:transparent}
+.lg-dot i{position:absolute;inset:4px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#fff;font:900 12px/1 Poppins,sans-serif;font-style:normal}
 .lg-dot::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(31,164,99,.45);animation:lgpulse 1.8s ease-out infinite}
 .lg-dot b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);white-space:nowrap;background:#15181E;color:#fff;font:600 12px/1.4 'Noto Sans KR',sans-serif;padding:6px 10px;border-radius:8px;opacity:0;transition:.15s;pointer-events:none}
 .lg-dot b::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#15181E}
@@ -635,7 +635,7 @@ class Component extends DCLogic {
     layer = document.createElement('div'); layer.className = 'lg-layer'; document.body.appendChild(layer);
     P.forEach(function(p, k){
       var d = document.createElement('button'); d.type = 'button'; d.className = 'lg-dot'; d.setAttribute('aria-label', '클릭 포인트: ' + p.tip);
-      d.innerHTML = '<i></i><b></b>'; d.querySelector('b').textContent = p.tip;
+      d.innerHTML = '<i>!</i><b></b>'; d.querySelector('b').textContent = p.tip;
       d.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); var t = p.el(); done[k] = 1; save(); if (t) t.click(); tick(); });
       layer.appendChild(d); p.dot = d;
     });
