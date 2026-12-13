@@ -538,12 +538,39 @@ class Component extends DCLogic {
     const labels = ['3만원 이하','5만원 이하','10만원 이하','20만원 이하','20만원 이상'];
     const tiers = labels.map((l, i) => ({ label: l, pick: () => this.setState({ tier: i }), on: this.state.tier === i, off: this.state.tier !== i }));
     const g = labels[this.state.tier];
-    const gift = [
-      { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
-      { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
-      { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' },
-      { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' }
+    const GIFT = [
+      [
+        { seller:'글라스락 공식스토어', name:'글라스락 직사각 4종 세트', rate:'49%', price:'17,100원', orig:'33,300원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 메트로 그란데 텀블러 1.2L', rate:'42%', price:'19,000원', orig:'32,900원', img:'f/b-day-tumbler-studio.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통 레드렘버 3종', rate:'57%', price:'25,000원', orig:'59,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 써모포트 보온보냉병 1000ml', rate:'62%', price:'26,000원', orig:'69,000원', img:'f/b-day-thermos-komax3.jpg' }
+      ],
+      [
+        { seller:'글라스락 공식스토어', name:'글라스락 차곡10조', rate:'43%', price:'33,700원', orig:'59,000원', img:'f/b-7cfdee9271750dfa92c4e98a9426cede.png' },
+        { seller:'테팔 공식스토어', name:'[테팔] 레디 고 헤어케어 세트', rate:'62%', price:'38,000원', orig:'99,000원', img:'f/b-only-haircare-white.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 보온병·텀블러 선물세트', rate:'36%', price:'45,000원', orig:'70,000원', img:'f/b-day-thermos-komax3.jpg' },
+        { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 아마존세트 20p', rate:'24%', price:'45,700원', orig:'60,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' }
+      ],
+      [
+        { seller:'테팔 공식스토어', name:'[테팔] 블렌더', rate:'40%', price:'59,000원', orig:'99,000원', img:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] IH 일리셔스 냄비 2종', rate:'50%', price:'69,000원', orig:'138,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' },
+        { seller:'글라스락 공식스토어', name:'글라스락 직사각·차곡 선물세트', rate:'38%', price:'79,000원', orig:'128,000원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 김치통·보온병 선물세트', rate:'35%', price:'89,000원', orig:'137,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' }
+      ],
+      [
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 주방 선물세트 (김치통·보온병·텀블러)', rate:'40%', price:'119,000원', orig:'198,000원', img:'f/b-4cccced0ec06e511e881da2c8f703c71.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 냄비 2종 + 블렌더 세트', rate:'45%', price:'128,000원', orig:'237,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 냄비 + 헤어케어 세트', rate:'42%', price:'149,000원', orig:'257,000원', img:'f/b-only-haircare-white.jpg' },
+        { seller:'키핏 공식스토어', name:'키핏 진공밀폐용기 패밀리세트 40p', rate:'30%', price:'158,000원', orig:'226,000원', img:'f/b-f9bec590ff050a0765e409410e5415f2.jpg' }
+      ],
+      [
+        { seller:'KOMAX 공식스토어', name:'[코멕스] 홈키친 풀세트', rate:'38%', price:'219,000원', orig:'353,000원', img:'f/b-day-thermos-komax3.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 주방가전 프리미엄 세트', rate:'40%', price:'239,000원', orig:'398,000원', img:'f/b-3d055dd3c63486d628488f0c8a94d479.jpg' },
+        { seller:'글라스락 공식스토어', name:'글라스락 프리미엄 혼수세트', rate:'45%', price:'259,000원', orig:'471,000원', img:'f/b-c5107c9fde2a6827651acf201e1da885.jpg' },
+        { seller:'테팔 공식스토어', name:'[테팔] 냄비·블렌더·헤어케어 세트', rate:'44%', price:'289,000원', orig:'516,000원', img:'f/b-281759e64b57914e8d38c62af740e449.jpg' }
+      ]
     ];
+    const gift = GIFT[this.state.tier] || GIFT[0];
     const rnames = ['[코멕스] 김치통 레드렘버 3종','[테팔] IH 일리셔스 냄비 2종','[코멕스] 써모포트 보온보냉병','[코멕스] 메트로 그란데 텀블러','글라스락 직사각 4종 세트','[테팔] 레디 고 헤어케어 세트','키핏 진공밀폐용기 아마존세트 20p','글라스락 차곡10조','쿡라이트 스텐 멀티터너','글라스락 직사각 2조 1100ml'];
     const rk = rnames.slice(this.state.bt).concat(rnames.slice(0, this.state.bt)).slice(0, 5);
     const rank = rk.map((n, i) => ({ no: i + 1, name: n, top: i === 0, rest: i !== 0 }));
@@ -604,6 +631,7 @@ class Component extends DCLogic {
 .lg-dot:hover b,.lg-dot:focus-visible b{opacity:1;transform:translateX(-50%)}
 .lg-bar{position:fixed;left:20px;bottom:20px;z-index:2147483001;display:flex;align-items:center;gap:10px;background:#15181E;color:#fff;font:500 13px/1 'Noto Sans KR',sans-serif;padding:10px 12px 10px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .lg-bar i{width:8px;height:8px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 3px rgba(31,164,99,.3)}
+.lg-bar.lg-off i{background:#6B7280;box-shadow:0 0 0 3px rgba(107,114,128,.3)}
 .lg-bar button{border:0;background:rgba(255,255,255,.14);color:#fff;font:600 12px/1 'Noto Sans KR',sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer}
 @keyframes lgpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.lg-dot::before{animation:none}}
@@ -616,17 +644,18 @@ class Component extends DCLogic {
   var sectionOf = function(t){ var h = Array.prototype.find.call(document.querySelectorAll('h2,a,b,span'), function(e){ return e.textContent.trim() === t; }); return h && h.closest('section'); };
   var cta = function(alt){ var img = q('img[alt="' + alt + '"]'); var a = img && img.closest('a'); if (!a) return null;
     var c = Array.prototype.filter.call(a.querySelectorAll('span'), function(e){ return !e.querySelector('span') && /문의/.test(e.textContent); }); return c[c.length - 1] || a; };
+  var cpBox = null;
   var P = [
     { tip:'전체 카테고리가 열려요 · 카테고리를 누르면 하위 메뉴가 펼쳐져요', el:function(){ return q('button[aria-label="전체 카테고리"]'); }, at:'tr' },
     { tip:'배너를 넘겨 보세요', el:function(){ return q('button[aria-label="다음 슬라이드"]'); }, at:'tl' },
     { tip:'대량견적 문의 팝업이 열려요', el:function(){ return byText('a.lv-sub','대량견적 문의'); }, at:'tr' },
     { tip:'입점문의 팝업이 열려요', el:function(){ return byText('a.lv-sub','입점문의'); }, at:'tr' },
-    { tip:'쿠폰을 받아 보세요', el:function(){ return q('button[aria-label$=" 받기"]'); }, at:'tr' },
+    { tip:'쿠폰을 받아 보세요', el:function(){ var b = q('button[aria-label="임직원 웰컴 쿠폰 받기"]'); if (b) cpBox = b.parentElement; return cpBox && cpBox.isConnected ? cpBox : null; }, act:function(){ var b = q('button[aria-label="임직원 웰컴 쿠폰 받기"]'); if (b) b.click(); }, at:'tr', dx:-14, dy:8 },
     { tip:'탭을 누르면 선물 상품이 바뀌어요', el:function(){ var b = Array.prototype.filter.call(document.querySelectorAll('button[data-round]'), function(e){ return e.offsetParent; }); return b[1]; }, at:'tr' },
     { tip:'카테고리별 BEST 순위가 바뀌어요', el:function(){ var b = document.querySelectorAll('button[role="tab"]'); return b[1]; }, at:'tr' },
     { tip:'입점문의 팝업이 열려요', el:function(){ return cta('입점 브랜드 상품과 선물 세트'); }, at:'tr' },
     { tip:'대량견적 문의 팝업이 열려요', el:function(){ return cta('단체 선물 세트와 견적서'); }, at:'tr' },
-    { tip:'리뷰를 누르면 상세 내용이 열려요', el:function(){ return q('div[role="button"][tabindex="0"]'); }, at:'tr' }
+    { tip:'리뷰를 누르면 상세 내용이 열려요', el:function(){ var t = q('.rv-track'); return t && t.parentElement; }, act:function(d){ var r = d.getBoundingClientRect(), cards = document.querySelectorAll('.rv-track div[role="button"]'), x = r.left + 40, y = r.top + 40; var c = Array.prototype.find.call(cards, function(e){ var b = e.getBoundingClientRect(); return b.left <= x && b.right >= x && b.top <= y && b.bottom >= y; }) || cards[0]; if (c) c.click(); }, at:'tl', dx:40, dy:14 }
   ];
   var done = {};
   var layer, bar, cnt, off = false;
@@ -635,13 +664,13 @@ class Component extends DCLogic {
     P.forEach(function(p, k){
       var d = document.createElement('button'); d.type = 'button'; d.className = 'lg-dot'; d.setAttribute('aria-label', '클릭 포인트: ' + p.tip);
       d.innerHTML = '<i>!</i><b></b>'; d.querySelector('b').textContent = p.tip;
-      d.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); var t = p.el(); if (t) t.click(); tick(); });
+      d.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); if (p.act) p.act(d); else { var t = p.el(); if (t) t.click(); } tick(); });
       layer.appendChild(d); p.dot = d;
     });
     bar = document.createElement('div'); bar.className = 'lg-bar';
     bar.innerHTML = '<i></i><span>눌러 볼 곳 <b class="lg-n"></b>곳</span><button type="button">표시 끄기</button>';
     cnt = bar.querySelector('.lg-n');
-    bar.querySelector('button').addEventListener('click', function(){ off = true; layer.remove(); bar.remove(); });
+    var tg = bar.querySelector('button'); tg.addEventListener('click', function(){ off = !off; layer.style.display = off ? 'none' : ''; tg.textContent = off ? '표시 켜기' : '표시 끄기'; bar.classList.toggle('lg-off', off); if (!off) tick(); });
     document.body.appendChild(bar);
   }
   function tick(){
@@ -650,12 +679,12 @@ class Component extends DCLogic {
     P.forEach(function(p, k){
       var t = p.el(), d = p.dot, r = t && t.getBoundingClientRect();
       var show = !done[k] && t && r.width > 0 && r.height > 0 && getComputedStyle(t).visibility !== 'hidden';
-      if (show) { var cx = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), cy = Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1); var top = (r.bottom > 0 && r.top < innerHeight) ? document.elementFromPoint(cx, cy) : t; if (top && !t.contains(top) && !(top.closest && top.closest('.lg-layer'))) show = false; }
+      if (show) { var cx = Math.min(Math.max(p.act ? (p.at === 'tl' ? r.left + 20 + (p.dx || 0) : r.right - 20) : r.left + r.width / 2, 0), innerWidth - 1), cy = Math.min(Math.max(p.act ? r.top + 20 + (p.dy || 0) : r.top + r.height / 2, 0), innerHeight - 1); var top = (r.bottom > 0 && r.top < innerHeight) ? document.elementFromPoint(cx, cy) : t; if (top && !t.contains(top) && !(top.closest && top.closest('.lg-layer'))) show = false; }
       d.style.display = show ? '' : 'none';
       if (!done[k]) left++;
       if (!show) return;
       var fixed = false, n = t; while (n && n !== document.body) { if (getComputedStyle(n).position === 'fixed') { fixed = true; break; } n = n.parentElement; }
-      var x = p.at === 'tl' ? r.left + 4 : r.right - 4, y = r.top + 4;
+      var x = (p.at === 'tl' ? r.left + 4 : r.right - 4) + (p.dx || 0), y = r.top + 4 + (p.dy || 0);
       d.style.left = (x + (fixed ? 0 : 0) + window.scrollX) + 'px';
       d.style.top = (y + window.scrollY) + 'px';
     });
