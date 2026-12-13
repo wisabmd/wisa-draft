@@ -383,7 +383,7 @@ button{font-family:inherit;cursor:pointer}
 <section style="max-width:1280px;margin:0 auto;padding:110px 24px">
 <div style="background:#E9EDF5;border-radius:20px;padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
 <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700;color:#1A7F4B">PARTNER</span><b style="font-size:24px">lioob에 브랜드를 입점하세요</b><span style="font-size:14px;color:#4B5563">상품 등록부터 배송·CS까지 파트너센터에서 직접 관리합니다.</span></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#" style="background:#155A38;color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;font-size:14px">입점 문의</a><a href="#" style="border:1px solid #155A38;color:#155A38;font-weight:700;padding:14px 24px;border-radius:999px;font-size:14px">파트너센터 로그인</a></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#" onClick="{{openPop}}" style="background:#155A38;color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;font-size:14px">입점 문의</a><a href="#" style="border:1px solid #155A38;color:#155A38;font-weight:700;padding:14px 24px;border-radius:999px;font-size:14px">파트너센터 로그인</a></div>
 </div>
 </section>
 
@@ -395,13 +395,57 @@ button{font-family:inherit;cursor:pointer}
 <span>법인명(상호) 두일지엘(주) · 대표이사 박영규 · 사업자등록번호 211-86-21399 · 통신판매업 신고 제2012-서울금천-0643호</span>
 <span>08507 서울 금천구 가산디지털1로 168 우림라이온스밸리 B동 1507호 · 개인정보보호책임자 박다니엘 · b2b@dooilgl.com</span>
 <span style="color:#A9C7B4">COPYRIGHT © 두일지엘(주). ALL RIGHTS RESERVED.</span>
-<span style="display:flex;gap:14px;color:#fff;flex-wrap:wrap"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">입점 문의</a><a href="#">파트너센터</a></span>
+<span style="display:flex;gap:14px;color:#fff;flex-wrap:wrap"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#" onClick="{{openPop}}">입점 문의</a><a href="#">파트너센터</a></span>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px"><b style="color:#fff;font-family:Poppins,sans-serif">CS Center</b><span style="font-size:26px;font-weight:900;color:#fff;font-family:Poppins,sans-serif">02-853-0863</span><span>월-금 09:00 ~ 17:00 · 점심 12:00 ~ 13:00</span><span>주말·공휴일 휴무</span><span style="display:flex;gap:8px;margin-top:6px"><a href="#" style="border:1px solid #2A6B4A;border-radius:999px;padding:6px 12px;color:#fff;font-size:12px">카카오 채팅상담</a><a href="#" style="border:1px solid #2A6B4A;border-radius:999px;padding:6px 12px;color:#fff;font-size:12px">1:1 문의</a></span></div>
 <div style="display:flex;flex-direction:column;gap:8px"><b style="color:#fff;font-family:Poppins,sans-serif">Banking</b><span>기업은행 221-104370-04-015</span><span>예금주 두일지엘(주)</span></div>
 </div>
 <div style="border-top:1px solid #2A6B4A;text-align:center;padding:16px;font-size:12px;color:#A9C7B4">designed &amp; managed by WISA</div>
 </footer>
+
+<!-- 입점 문의 팝업 : 부스터 게시판(입점 문의) 글쓰기 -->
+<sc-if value="{{popOn}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="pt-title" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px">
+<div onClick="{{closePop}}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.5)"></div>
+<div style="position:relative;width:640px;max-width:100%;max-height:calc(100vh - 48px);overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(10,20,15,.25)">
+<div style="position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid #E3E7EE;z-index:1">
+<div><span style="font-family:Poppins,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#155A38">PARTNER</span><h3 id="pt-title" style="margin:4px 0 0;font-size:22px;font-weight:900">입점 문의</h3></div>
+<button onClick="{{closePop}}" aria-label="팝업 닫기" style="width:44px;height:44px;border:0;background:#F4F6FA;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181E" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{popForm}}" hint-placeholder-val="{{ true }}">
+<div style="padding:24px 28px 28px;display:flex;flex-direction:column;gap:16px;font-size:14px">
+<p style="margin:0;font-size:13px;color:#6B7280;line-height:1.6">남겨주신 내용은 담당 MD가 확인 후 영업일 기준 3일 이내에 연락드립니다. <b style="color:#E5402B">*</b> 표시는 필수 항목입니다.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">회사명 <b style="color:#E5402B;display:contents">*</b><input placeholder="(주)리웁" style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 14px;font:inherit;font-weight:400"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">브랜드명 <b style="color:#E5402B;display:contents">*</b><input placeholder="입점할 브랜드명" style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 14px;font:inherit;font-weight:400"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">담당자명 <b style="color:#E5402B;display:contents">*</b><input placeholder="홍길동" style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 14px;font:inherit;font-weight:400"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">사업자등록번호<input placeholder="000-00-00000" style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 14px;font:inherit;font-weight:400"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">연락처 <b style="color:#E5402B;display:contents">*</b><input type="tel" placeholder="010-0000-0000" style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 14px;font:inherit;font-weight:400"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">이메일 <b style="color:#E5402B;display:contents">*</b><input type="email" placeholder="partner@company.com" style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 14px;font:inherit;font-weight:400"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">입점 카테고리 <b style="color:#E5402B;display:contents">*</b><select style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 12px;font:inherit;font-weight:400;background:#fff"><option>선택해 주세요</option><option>주방·생활</option><option>가전</option><option>식품</option><option>뷰티·퍼스널케어</option><option>건강·헬스</option><option>침구·인테리어</option><option>디지털·IT</option><option>기업선물</option><option>기타</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">판매 중인 쇼핑몰 URL<input placeholder="https://" style="height:44px;border:1px solid #D5DBE6;border-radius:10px;padding:0 14px;font:inherit;font-weight:400"></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700">제안 상품 · 문의 내용 <b style="color:#E5402B;display:contents">*</b><textarea rows="5" placeholder="주요 상품명, 공급가 · 판매가, 월 공급 가능 수량, 배송 방식 등을 적어 주세요." style="border:1px solid #D5DBE6;border-radius:10px;padding:12px 14px;font:inherit;font-weight:400;resize:vertical"></textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px;font-weight:700">회사 · 상품 소개서 첨부
+<label style="display:flex;align-items:center;gap:10px;border:1px dashed #BCD3C4;background:#F7FBF8;border-radius:10px;padding:12px 14px;font-weight:400;color:#4B5563;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#155A38" stroke-width="2.2" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"></path></svg>파일 선택 <span style="font-size:12px;color:#9AA3B2">PDF · PPT · 이미지, 최대 20MB</span><input type="file" style="display:none"></label></div>
+<label style="display:flex;align-items:flex-start;gap:10px;background:#F4F6FA;border-radius:10px;padding:14px;font-size:13px;color:#374151;line-height:1.6;cursor:pointer"><input type="checkbox" style="width:18px;height:18px;margin:1px 0 0;accent-color:#155A38;flex:none"><span><b>[필수] 개인정보 수집 · 이용 동의</b><br>수집 항목: 담당자명, 연락처, 이메일 · 목적: 입점 상담 · 보유 기간: 상담 종료 후 1년</span></label>
+<div style="display:flex;gap:10px;margin-top:4px">
+<button onClick="{{closePop}}" style="flex:1;height:52px;border:1px solid #D5DBE6;background:#fff;border-radius:12px;font-size:15px;font-weight:700">취소</button>
+<button onClick="{{sendPop}}" style="flex:2;height:52px;border:0;background:#155A38;color:#fff;border-radius:12px;font-size:15px;font-weight:700">입점 문의 등록</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{popDone}}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<span style="width:64px;height:64px;border-radius:50%;background:#EAF5EE;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#155A38" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<b style="font-size:20px">입점 문의가 접수되었습니다</b>
+<span style="font-size:14px;color:#6B7280;line-height:1.6">담당 MD가 확인 후 영업일 기준 3일 이내에<br>남겨주신 연락처로 안내드리겠습니다.</span>
+<button onClick="{{closePop}}" style="margin-top:8px;height:48px;padding:0 32px;border:0;background:#155A38;color:#fff;border-radius:12px;font-size:15px;font-weight:700">확인</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
 
 <!-- 우측 퀵바 : 검색 · 최근 본 상품 · 마이페이지 · 장바구니 (B안 퀵 적용) -->
 <nav aria-label="퀵메뉴" style="position:fixed;right:0;top:220px;z-index:30;width:72px;border:1px solid #D5DBE6;border-right:0;box-shadow:0 6px 18px rgba(21,24,30,.08);border-radius:12px 0 0 12px;background:#fff;display:flex;flex-direction:column;overflow:hidden">
@@ -417,7 +461,7 @@ button{font-family:inherit;cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"corner":{"editor":"enum","options":["단정하게","둥글게"],"default":"단정하게"},"$preview":{"width":1440,"height":8300}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0 }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
+  constructor(p){ super(p); this.state = { tier: 0, slide: 0, playing: true, menu: false, open: 0, got: {}, now: Date.now(), bt: 0, rv: 0, pop: 0 }; this.end = Date.now() + ((3*24+12)*3600 + 45*60 + 20) * 1000; }
   componentDidMount(){ this.t = setInterval(() => { const n = { now: Date.now() }; if (this.state.playing && Math.floor(Date.now()/1000) % 5 === 0) n.slide = (this.state.slide + 1) % 3; this.setState(n); }, 1000); }
   componentWillUnmount(){ clearInterval(this.t); }
   renderVals() {
@@ -473,6 +517,8 @@ class Component extends DCLogic {
     const best = [0,1,2].map(k => ({ ...bestPool[(k + this.state.bt) % 5], no: k + 1 }));
     const cornerCls = (this.props.corner ?? '단정하게') === '둥글게' ? 'r-soft' : 'r-tight';
     const V = {
+      popOn: this.state.pop > 0, popForm: this.state.pop === 1, popDone: this.state.pop === 2,
+      openPop: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ pop: 1 }); }, closePop: () => this.setState({ pop: 0 }), sendPop: () => this.setState({ pop: 2 }),
       cornerCls,
       cats: [{ n:'주방·생활', icon:'f/b-0b20ae62bd5820a41e34b7b02514a729.png' },{ n:'가전', icon:'f/b-0386fe05efdfb650af11b782d7bd629f.png' },{ n:'식품', icon:'f/b-c0ddf57b2cb5adae21c4edd35bb7133b.png' },{ n:'건강·헬스', icon:'f/b-69f331e9316c725f3af4914d4ac1e668.png' },{ n:'뷰티', icon:'f/b-96703e85462311507bca618213a9be11.png' },{ n:'디지털·IT', icon:'f/b-7d30f784f0e8698f8505f15af22110d2.png' },{ n:'침구', icon:'f/b-bf2834937d82e05e6bb048bcf1539f3b.png' },{ n:'기업선물', icon:'f/b-3b87c00a659d72f61f537a740ff33165.png' }],
       cur: SL[i], prevSlide: SL[(i + n - 1) % n], nextSlide: SL[(i + 1) % n], curNo: pad(i + 1), total: pad(n),
