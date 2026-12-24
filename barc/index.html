@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>바크(BARC) 쇼핑몰 메인 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<p class="draft">검토용 디자인 시안입니다. 상품 이미지는 샘플이며 주문은 되지 않습니다.</p>
+
+<header class="head">
+  <button class="icon menu-open" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="img/icons.svg#menu"/></svg></button>
+  <a class="logo" href="#main" aria-label="바크 홈" lang="en">BARC</a>
+  <nav id="nav" class="nav" aria-label="주 메뉴"><ul><li><a href="#brand">브랜드</a></li><li><a href="#best">베스트</a></li><li><a href="#shape">클로그</a></li><li><a href="#shape">슬라이드</a></li><li><a href="#shape">플립플랍</a></li><li><a href="#shape">키즈</a></li><li><a href="#collabo">콜라보</a></li><li><a href="#review">구매후기</a></li></ul></nav>
+  <div class="tools">
+    <a class="icon" href="#" data-draft aria-label="검색"><svg aria-hidden="true"><use href="img/icons.svg#search"/></svg></a>
+    <a class="icon user" href="#" data-draft aria-label="마이페이지"><svg aria-hidden="true"><use href="img/icons.svg#user"/></svg></a>
+    <a class="icon" href="#" data-draft aria-label="장바구니"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg><span class="count" hidden>0</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="hero-copy">
+      <h1 id="hero-t">재활의학과<br>의사들이<br>직접 만든 신발</h1>
+      <p>진료실에서 발을 살피던 의사들이 설계부터 디자인, 생산까지 참여했습니다. 풋베드와 밸런스폼, 아웃솔을 세 겹으로 쌓았습니다.</p>
+      <a class="btn" href="#best">베스트 상품 보기</a>
+    </div>
+    <div class="lab" id="lab">
+      <div class="stage" role="img" aria-label="갑피와 풋베드, 밸런스폼, 아웃솔 세 겹으로 나뉜 클로그">
+        <img class="ly ly3" src="img/hero-outsole.webp" alt="" width="1400" height="970">
+        <img class="ly ly2" src="img/hero-foam.webp" alt="" width="1400" height="970">
+        <img class="ly ly1" src="img/hero-upper.webp" alt="" width="1400" height="970">
+      </div>
+      <label class="range"><span>합치기</span><input id="open" type="range" min="0" max="100" value="100" aria-label="신발 구조 벌려 보기"><span>벌려 보기</span></label>
+      <div class="layers">
+        <button type="button" data-layer="1" aria-pressed="false"><i></i><strong>갑피와 풋베드</strong><span>아치 모양 풋베드가 발바닥을 받칩니다</span></button>
+        <button type="button" data-layer="2" aria-pressed="false"><i></i><strong>밸런스폼</strong><span>맞춤 깔창에 쓰는 오솔라이트 기반 소재입니다</span></button>
+        <button type="button" data-layer="3" aria-pressed="false"><i></i><strong>아웃솔</strong><span>지면에 닿는 면은 단단하게 만들었습니다</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand" id="brand" aria-labelledby="brand-t">
+    <div class="brand-top">
+      <h2 id="brand-t">“어떤 신발을 신으면 좋을까요?”</h2>
+      <p>환자들이 진료실에서 자주 하던 질문입니다. 권할 만한 신발을 찾던 재활의학과 의사들은 2021년, 직접 만들기로 했습니다. 바크라는 이름에는 그때 세운 네 가지 기준이 들어 있습니다.</p>
+    </div>
+    <ul class="barc"><li><b lang="en">B</b><strong>균형</strong><span lang="en">Balance</span><p>안정감 있게 디딜 수 있도록</p></li><li><b lang="en">A</b><strong>아치</strong><span lang="en">Arch</span><p>발바닥의 오목한 곳까지 닿도록</p></li><li><b lang="en">R</b><strong>재활</strong><span lang="en">Rehabilitation</span><p>진료실에서 쌓은 경험을 신발 설계로</p></li><li><b lang="en">C</b><strong>편안함</strong><span lang="en">Comfort</span><p>오래 신어도 발이 편하도록</p></li></ul>
+  </section>
+
+  <section class="best wrap" id="best" aria-labelledby="best-t">
+    <div class="sec-head">
+      <h2 id="best-t">의사들이 만든 베스트</h2>
+      <div class="filter" role="group" aria-label="상품 종류"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="clog" aria-pressed="false">클로그</button><button type="button" data-f="slide" aria-pressed="false">슬라이드</button><button type="button" data-f="etc" aria-pressed="false">소금빵</button></div>
+    </div>
+    <ul class="items" data-view="all">
+        <li class="item item-lead" data-cat="clog">
+          <a href="#" data-draft>
+            <span class="pic"><img src="img/c3-pearl-white.webp" alt="" width="900" height="900" loading="lazy"><span class="tag">+7cm</span></span>
+            <span class="name">BARC C-3 버블 하이탑 클로그 펄 화이트</span>
+          </a>
+          <p class="price"><span class="off">15%</span><strong>101,910원</strong><del>119,900원</del></p>
+          <button class="add" type="button" data-add="BARC C-3 버블 하이탑 클로그 펄 화이트" aria-label="BARC C-3 버블 하이탑 클로그 펄 화이트 장바구니에 담기"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg></button>
+        </li>
+        <li class="item" data-cat="clog">
+          <a href="#" data-draft>
+            <span class="pic"><img src="img/c2-cream.webp" alt="" width="640" height="640" loading="lazy"></span>
+            <span class="name">BARC C-2 클로그 크림</span>
+          </a>
+          <p class="price"><span class="off">15%</span><strong>76,410원</strong><del>89,900원</del></p>
+          <button class="add" type="button" data-add="BARC C-2 클로그 크림" aria-label="BARC C-2 클로그 크림 장바구니에 담기"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg></button>
+        </li>
+        <li class="item" data-cat="slide">
+          <a href="#" data-draft>
+            <span class="pic"><img src="img/s2-skyliner.webp" alt="" width="640" height="640" loading="lazy"></span>
+            <span class="name">BARC S-2 슬라이드 스카이라이너</span>
+          </a>
+          <p class="price"><span class="off">15%</span><strong>67,910원</strong><del>79,900원</del></p>
+          <button class="add" type="button" data-add="BARC S-2 슬라이드 스카이라이너" aria-label="BARC S-2 슬라이드 스카이라이너 장바구니에 담기"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg></button>
+        </li>
+        <li class="item" data-cat="etc">
+          <a href="#" data-draft>
+            <span class="pic"><img src="img/b3-pearl-cream.webp" alt="" width="640" height="640" loading="lazy"><span class="tag">사이즈 추가</span></span>
+            <span class="name">BARC B-3 소금빵 펄 크림</span>
+          </a>
+          <p class="price"><span class="off">15%</span><strong>63,660원</strong><del>74,900원</del></p>
+          <button class="add" type="button" data-add="BARC B-3 소금빵 펄 크림" aria-label="BARC B-3 소금빵 펄 크림 장바구니에 담기"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg></button>
+        </li>
+        <li class="item" data-cat="clog">
+          <a href="#" data-draft>
+            <span class="pic"><img src="img/c3-pearl-black.webp" alt="" width="640" height="640" loading="lazy"><span class="tag">+7cm</span></span>
+            <span class="name">BARC C-3 버블 하이탑 클로그 펄 블랙</span>
+          </a>
+          <p class="price"><span class="off">15%</span><strong>101,910원</strong><del>119,900원</del></p>
+          <button class="add" type="button" data-add="BARC C-3 버블 하이탑 클로그 펄 블랙" aria-label="BARC C-3 버블 하이탑 클로그 펄 블랙 장바구니에 담기"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg></button>
+        </li>
+        <li class="item" data-cat="slide">
+          <a href="#" data-draft>
+            <span class="pic"><img src="img/s2-olive.webp" alt="" width="640" height="640" loading="lazy"></span>
+            <span class="name">BARC S-2 슬라이드 올리브</span>
+          </a>
+          <p class="price"><span class="off">15%</span><strong>67,910원</strong><del>79,900원</del></p>
+          <button class="add" type="button" data-add="BARC S-2 슬라이드 올리브" aria-label="BARC S-2 슬라이드 올리브 장바구니에 담기"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg></button>
+        </li>
+        <li class="item" data-cat="etc">
+          <a href="#" data-draft>
+            <span class="pic"><img src="img/b3-pearl-black.webp" alt="" width="640" height="640" loading="lazy"><span class="tag">사이즈 추가</span></span>
+            <span class="name">BARC B-3 소금빵 펄 블랙</span>
+          </a>
+          <p class="price"><span class="off">15%</span><strong>63,660원</strong><del>74,900원</del></p>
+          <button class="add" type="button" data-add="BARC B-3 소금빵 펄 블랙" aria-label="BARC B-3 소금빵 펄 블랙 장바구니에 담기"><svg aria-hidden="true"><use href="img/icons.svg#bag"/></svg></button>
+        </li>
+    </ul>
+  </section>
+
+  <section class="shape wrap" id="shape" aria-labelledby="shape-t">
+    <h2 id="shape-t">신는 상황에 맞춰 고르세요</h2>
+    <ul class="cats">
+        <li class="cat clog"><a href="#" data-draft><img src="img/cat-clog.webp" alt="" width="900" height="680" loading="lazy"><strong>클로그</strong><span>발등을 감싸 오래 서 있는 날에</span></a></li>
+        <li class="cat slide"><a href="#" data-draft><img src="img/cat-slide.webp" alt="" width="900" height="680" loading="lazy"><strong>슬라이드</strong><span>집 안팎에서 가볍게 신고 벗을 때</span></a></li>
+        <li class="cat flipflop"><a href="#" data-draft><img src="img/cat-flipflop.webp" alt="" width="900" height="680" loading="lazy"><strong>플립플랍</strong><span>여름 외출과 물가에서</span></a></li>
+        <li class="cat kids"><a href="#" data-draft><img src="img/cat-kids.webp" alt="" width="900" height="680" loading="lazy"><strong>키즈</strong><span>아이와 같은 신발을 맞춰 신고 싶을 때</span></a></li>
+    </ul>
+  </section>
+
+  <section class="collabo" id="collabo" aria-labelledby="col-t">
+    <div><h2 id="col-t">콜라보레이션 한정판</h2><p>진행 중인 이벤트나 협업 상품을 크게 알리는 자리입니다. 문구와 이미지는 일정에 맞춰 바꿀 수 있습니다.</p><a class="btn" href="#" data-draft>한정판 보기</a></div>
+    <img src="img/collabo.webp" alt="" width="1000" height="800" loading="lazy">
+  </section>
+
+  <section class="review wrap" id="review" aria-labelledby="rev-t">
+    <h2 id="rev-t">신어 본 분들의 이야기</h2>
+    <ul class="revs">
+        <li><img src="img/c2-cream.webp" alt="" width="640" height="640" loading="lazy"><p>실제 구매후기가 들어갈 자리입니다. 두세 줄 길이의 후기에 맞춰 두었습니다.</p><span>C-2 클로그 크림</span></li>
+        <li><img src="img/s2-olive.webp" alt="" width="640" height="640" loading="lazy"><p>포토 후기 사진은 왼쪽 상품 이미지 자리에 표시됩니다.</p><span>S-2 슬라이드 올리브</span></li>
+        <li><img src="img/b3-pearl-black.webp" alt="" width="640" height="640" loading="lazy"><p>후기를 누르면 해당 상품 페이지로 이동합니다.</p><span>B-3 소금빵 펄 블랙</span></li>
+    </ul>
+  </section>
+
+  <section class="press wrap" aria-labelledby="press-t">
+    <h2 id="press-t">언론이 소개한 바크</h2>
+    <ul><li><a href="https://view.asiae.co.kr/article/2026030916290316028" target="_blank" rel="noopener"><span>아시아경제</span><strong>현대백화점 킨텍스점 팝업 스토어 소식</strong><time>2026</time></a></li><li><a href="https://v.daum.net/v/20250723060225448" target="_blank" rel="noopener"><span>조선비즈</span><strong>재활의학과 전문의의 창업 이야기</strong><time>2025</time></a></li><li><a href="https://www.asiae.co.kr/article/2024062715590386230" target="_blank" rel="noopener"><span>아시아경제</span><strong>슬리퍼 하나에 담은 3중 구조 소개</strong><time>2024</time></a></li></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="slogan">매일 편하고 나아지는 걸음</p>
+    <div class="cs"><strong>고객센터</strong><a class="tel" href="tel:0263240121">02-6324-0121</a><ul><li><a href="#" data-draft>공지사항</a></li><li><a href="#" data-draft>문의하기</a></li><li><a href="#" data-draft>교환·반품·AS 신청</a></li><li><a href="#" data-draft>건강매거진</a></li></ul></div>
+    <address>주식회사 바크<br>경남 김해시 분성로557번길 23<br>제휴 문의 business@barc.co.kr</address>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
